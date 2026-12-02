@@ -6,6 +6,8 @@
     <meta name="description" content="Discover campus activities at ALCHE Connect. Explore student clubs, events, sports, technology, wellness and cultural activities through smart search and filters.">
     <title>ALCHEConnect | Explore</title>
     <link rel="stylesheet" href="CSS/explore.css">
+    <script src="JAVASCRIPT/data.js" defer></script>
+    <script src="JAVASCRIPT/script.js" defer></script>
 </head>
 <body>
     <header>
@@ -30,28 +32,7 @@
         </div>
       </section>
       <section class="activities">
-        <div class="activities container">
-          <div class="activity-card">
-            <div><img class="coding-session-image" src="images/coding-session.jpg" alt="Student learning coding"></div>
-            <div class="card-text">
-              <h3>Code &amp; Coffee</h3>
-              <p>Join fellow students for a relaxed coding session over coffee.</p>
-              <div>
-                <img src="images/calendar-icon.jpg" alt="calendar icon" width="20px" height="20px">
-                <p>Mondays, 18&colon;00</p>
-                <p> &vert; </p>
-                <img src="images/location-icon.jpg" alt="location icon" width="20px" height="20px">
-                <p>Library</p>
-              </div>
-              <div>
-                <div>
-                  <a href="#">Explore activity <img src="images/arrow-icon.jpg" alt="save logo" width="20px"></a>
-                </div>
-                <div><img src="images/save-icon.jpg" alt="save icon" width="20px"></div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div class="activities-container" id="main-activities"></div>
       </section>
     </main>
     <footer>
