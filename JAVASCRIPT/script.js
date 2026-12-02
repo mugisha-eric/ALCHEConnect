@@ -7,16 +7,17 @@ data.forEach((activity) => {
 		<div class="card-text">
 			<h3>${activity.heading}</h3>
 			<p>${activity.paragraph}</p>
-			<div>
+			<div class="calendar-day">
 				<img src="images/calendar-icon.jpg" alt="calendar icon" width="20px" height="20px">
-				<p>${activity.paragraph1}</p>
-				<p> &vert; </p>
+				<p>&nbsp;${activity.paragraph1}</p>
+				<p>&nbsp;&vert;&nbsp;</p>
 				<img src="images/location-icon.jpg" alt="location icon" width="20px" height="20px">
-				<p>${activity.paragraph2}</p>
+				<p>&nbsp;${activity.paragraph2}</p>
 			</div>
-			<div>
-				<div>
-					<a href="#">Explore activity <img src="images/arrow-icon.jpg" alt="save logo" width="20px"></a>
+			<div class="explore-save-activity">
+				<div class="arrow">
+					<a href="#">Explore activity</a>
+					<a style="text-decoration: none; margin-left: 5px;" href="#">&#10132;</a>
 				</div>
 				<div><img src="images/save-icon.jpg" alt="save icon" width="20px"></div>
 			</div>
@@ -26,3 +27,11 @@ data.forEach((activity) => {
 });
 
 document.getElementById('main-activities').innerHTML = html;
+
+const links = document.querySelectorAll('.highlight');
+
+links.forEach(link => {
+	if (link.href === window.location.href) {
+		link.classList.add('toggle-class');
+	}
+});

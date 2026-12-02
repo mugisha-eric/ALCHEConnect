@@ -1,4 +1,4 @@
-let data = [
+const data = [
   {
 		image: '/images/coding-session.jpg',
 		alt: 'Students learning coding',

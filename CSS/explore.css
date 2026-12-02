@@ -1,32 +1,235 @@
+* {
+	font-family: Arial, Helvetica, sans-serif;
+}
+body {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+}
 .activity-card {
   display: flex;
 	flex-direction: column;
-	width: 300px;
-	height: 410px;
+	width: 320px;
+	height: 370px;
 	justify-content: start;
-	align-items: start;
+	align-items: baseline;
 	margin-top: 20px;
 	margin-bottom: 10px;
 	border: none;
 	border-radius: 10px;
 	box-shadow: 0 6px 12px 0 rgba(0, 0, 0, 0.15);
+	overflow: hidden;
 }
 .coding-session-image {
 	width: 100%;
-	height: auto;
+	height: 220px;
+	object-fit: cover;
 }
 .card-text {
 	display: flex;
 	flex-direction: column;
 	line-height: 1.15;
-	margin-left: 10px;
+	padding-left: 15px;
 	padding-bottom: 20px;
 }
 .card-text > div {
 	display: flex;
 	flex-direction: row;
+	font-size: 15px;
 }
 .activities-container {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
+	gap: 25px;
+	padding: 30px;
+}
+.footer-container {
+	width: 100%
+}
+
+.footer-container > div {
+	background-color: #128D97;
+	color: #FEFEFE;
+	justify-content: space-between;
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	row-gap: 20px;
+	column-gap: 20px;
+	padding: 30px;
+	gap: 25px;
+}
+footer h1 {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 20px;
+}
+footer p {
+	line-height: 1;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 14px;
+}
+footer h2 {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 18px;
+}
+footer ul {
+	list-style: none;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	line-height: 1;
+}
+footer a {
+	text-decoration: none;
+	color: #FEFEFE;
+}
+footer a:hover {
+	color: black;
+}
+.links {
+	padding-left: 40px;
+}
+.copyright {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	text-align: center;
+	text-align: center;
+	padding-top: 20px;
+	padding-bottom: 20px;
+}
+.social-media img {
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+}
+.social-media{
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	gap: 15px;
+}
+.coding-session-image:hover {
+	scale: 1.05;
+}
+.calendar-day {
+	display: flex;
+	flex-direction: row;
+	justify-content: start;
+	align-items: center;
+}
+.card-text > p {
+	font-size: 14px;
+	margin-top: -10px;
+	margin-bottom: -4px;
+}
+.explore-save-activity {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-right: 15px;
+}
+.arrow {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+}
+.social-media {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	width: 160px;
+	padding-bottom: 20px;
+}
+.explore-save-activity a {
+	text-decoration: none;
+	color: #128D97;
+	font-weight: bold;
+}
+
+header h1 {
+	color: #128D97;
+}
+header nav a {
+	text-decoration: none;
+	color: black;
+	font-weight: 700;
+	transition: all 0.3s ease;
+}
+header nav a:hover {
+	color: #128D97;
+}
+header nav {
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-end;
+	gap: 15px;
+}
+header {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	background-color: #FEFEFE;
+	width: 100%;
+	padding: 10px 25px;
+	box-sizing: border-box;
+}
+.toggle-class {
+	background-color: #128D97;
+	padding: 10px;
+	border-radius: 5px;
+	color: white;
+}
+.first-section > h2 {
+	font-size: 16px;
+}
+input[type='text'] {
+	width: 100%;
+	border-radius: 40px;
+	border: none;
+	box-shadow: 4px 4px 16px 4px rgba(0, 0, 0, 0.2);
+	box-sizing: border-box;
+	padding: 15px 25px;
+	margin: 15px 5px;
+}
+input[type='text']::placeholder {
+	font-size: 17px;;
+}
+.search-container {
+	position: relative;
+	width: 600px;
+}
+.search-icon {
+	width: 20px;
+	position: absolute;
+	right: 15px;
+	top: 37%;
+}
+.first-section {
+	background-image: linear-gradient(rgba(18, 141, 151, 0.5),rgba(18, 141, 151, 0.5)), url('/images/hero.jpg');
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-color: #128D97;
+	color: #FEFEFE;
+	width: 100%;
+	min-height: 250px;
+	padding: 40px 20px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+@media screen and (max-width: 900px) {
+    .activities-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .activities-container {
+        grid-template-columns: 1fr;
+    }
 }
