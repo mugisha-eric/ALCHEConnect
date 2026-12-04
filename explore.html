@@ -29,9 +29,31 @@
       <h1>Explore Campus Activities</h1>
       <h2>Find your people. Try something new. Make campus life yours.</h2>
       <div class="search-container">
-        <input type="text" placeholder="Search">
+        <input type="text" id="activity-search" placeholder="Search activities...">
         <img class="search-icon" src="images/search-icon.jpg" alt="search icon">
       </div>
+      <div class="category-filter">
+        <label for="category-filter">Filter by category:</label>
+
+        <select id="category-filter">
+            <option value="all">All Categories</option>
+            <option value="Technology">Technology</option>
+            <option value="Arts">Arts</option>
+            <option value="Sports">Sports</option>
+            <option value="Wellness">Wellness</option>
+            <option value="Entrepreneurship">Entrepreneurship</option>
+        </select>
+      </div>
+      <div class="sorting-container">
+        <label for="sort-activities">Sort activities:</label>
+
+        <select id="sort-activities">
+            <option value="default">Default order</option>
+            <option value="ascending">Alphabetical (A-Z)</option>
+            <option value="descending">Reverse alphabetical (Z-A)</option>
+            <option value="category">Category (A-Z)</option>
+        </select>
+    </div>
     </section>
     <section class="activities">
       <h2 style="color: #129D97">Discover Campus Activities</h2>

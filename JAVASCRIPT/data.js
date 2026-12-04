@@ -2,49 +2,55 @@ const data = [
   {
 		image: '/images/coding-session.jpg',
 		alt: 'Students learning coding',
-		heading: 'Code &amp; Coffee',
+		heading: 'Code & Coffee',
 		paragraph: 'Join fellow students for a relaxed coding session over coffee.',
-		paragraph1: 'Mondays, 18&colon;00',
-		paragraph2: 'Library'
+		paragraph1: 'Mondays, 18:00',
+		paragraph2: 'Library',
+		category: 'Technology'
   },
 	{
 		image: '/images/afro-beats.jpg',
 		alt: 'Students dancing',
 		heading: 'Afrobeats Dance Lab',
 		paragraph: 'Learn energetic dance moves and feel the rhythm of the campus life.',
-		paragraph1: 'Thursdays, 17&colon;30',
-		paragraph2: 'Upper Cafeteria'
+		paragraph1: 'Thursdays, 17:30',
+		paragraph2: 'Upper Cafeteria',
+		category: 'Arts'
   },
 	{
 		image: '/images/alche-football.jpg',
 		alt: 'Students playing a football.',
 		heading: 'ALCHE Football League',
 		paragraph: 'Inter-hall matches and friendly games for all football lovers',
-		paragraph1: 'Fridays, 16&colon;30',
-		paragraph2: 'Campus Pitch'
+		paragraph1: 'Fridays, 16:30',
+		paragraph2: 'Campus Pitch',
+		category: 'Sports'
   },
 	{
 		image: '/images/build-a-bot.jpg',
 		alt: 'Students building a robot from scratch.',
 		heading: 'Build-a-Bot Night',
 		paragraph: 'Design and build a small robot from scratch.',
-		paragraph1: 'Wednesday, 15&colon;00',
-		paragraph2: 'The Piazza'
+		paragraph1: 'Wednesday, 15:00',
+		paragraph2: 'The Piazza',
+		category: 'Technology'
   },
 	{
 		image: '/images/wellness-exercise.jpg',
 		alt: 'Students doing exerciese in a gym.',
 		heading: 'Wellness and Mindful Moments',
 		paragraph: 'Relax and focus on your wellbeing.',
-		paragraph1: 'Tuesdays, 17&colon;00',
-		paragraph2: 'Campus Gym'
+		paragraph1: 'Tuesdays, 17:00',
+		paragraph2: 'Campus Gym',
+		category: 'Wellness'
   },
 	{
 		image: '/images/venture-pitch.jpg',
 		alt: 'A student explaining concepts to a team of judges.',
 		heading: 'Student Venture Pitch Night',
 		paragraph: 'See fresh ideas and support student entrepreneurship',
-		paragraph1: 'Wednesday, 18&colon;00',
-		paragraph2: 'Campus Pitch'
+		paragraph1: 'Wednesday, 18:00',
+		paragraph2: 'Campus Pitch',
+		category: 'Entrepreneurship'
   }
 ];

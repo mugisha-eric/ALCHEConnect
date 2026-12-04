@@ -1,33 +1,3 @@
-
-let html = '';
-data.forEach((activity) => {
-	html += `
-		<div class="activity-card">
-		<div><img class="coding-session-image" src="${activity.image}" alt="${activity.alt}"></div>
-		<div class="card-text">
-			<h3>${activity.heading}</h3>
-			<p>${activity.paragraph}</p>
-			<div class="calendar-day">
-				<img src="images/calendar-icon.jpg" alt="calendar icon" width="20px" height="20px">
-				<p>&nbsp;${activity.paragraph1}</p>
-				<p>&nbsp;&vert;&nbsp;</p>
-				<img src="images/location-icon.jpg" alt="location icon" width="20px" height="20px">
-				<p>&nbsp;${activity.paragraph2}</p>
-			</div>
-			<div class="explore-save-activity">
-				<div class="arrow">
-					<a href="#">Explore activity</a>
-					<a style="text-decoration: none; margin-left: 5px;" href="#">&#10132;</a>
-				</div>
-				<div><img src="images/save-icon.jpg" alt="save icon" width="20px"></div>
-			</div>
-		</div>
-	</div>
-	`
-});
-
-document.getElementById('main-activities').innerHTML = html;
-
 const links = document.querySelectorAll('.highlight');
 
 links.forEach(link => {
@@ -35,3 +5,123 @@ links.forEach(link => {
 		link.classList.add('toggle-class');
 	}
 });
+
+function displayActivities(activities, searchTerm='') {
+	let html = '';
+	if (activities.length === 0) {
+	document.getElementById('main-activities').innerHTML = `
+		<div class="no-results">
+			<h3>No activities found!</h3>
+			<p>We couldn't find any activities matching your search. 
+			Try another keyword or category.</p>
+		</div>
+	`;
+	return;
+}
+  activities.forEach((activity) => {
+
+		html += `
+			<div class="activity-card">
+			<div><img class="coding-session-image" src="${activity.image}" alt="${activity.alt}"></div>
+			<div class="card-text">
+				<h3>${highlightText(activity.heading, searchTerm)}</h3>
+				<p>${highlightText(activity.paragraph, searchTerm)}</p>
+				<div class="calendar-day">
+					<img src="images/calendar-icon.jpg" alt="calendar icon" width="20px" height="20px">
+					<p>&nbsp;${highlightText(activity.paragraph1, searchTerm)}</p>
+					<p>&nbsp;&vert;&nbsp;</p>
+					<img src="images/location-icon.jpg" alt="location icon" width="20px" height="20px">
+					<p>&nbsp;${highlightText(activity.paragraph2, searchTerm)}</p>
+				</div>
+				<div class="explore-save-activity">
+					<div class="arrow">
+						<a href="#">Explore activity</a>
+						<a style="text-decoration: none; margin-left: 5px;" href="#">&#10132;</a>
+					</div>
+					<div><img src="images/save-icon.jpg" alt="save icon" width="20px"></div>
+				</div>
+			</div>
+		</div>
+	`
+	});
+	document.getElementById('main-activities').innerHTML = html;
+}
+displayActivities(data);
+
+let searchInput = document.getElementById('activity-search');
+let category = document.getElementById('category-filter');
+let sortActivities = document.getElementById('sort-activities');
+
+
+function filterActivities() {
+	let searchTerm = searchInput.value.replace(/\s+/g, ' ').trim();;
+	let selectedCategory = category.value;
+	let selectedSort = sortActivities.value;
+
+	let escapedWord = searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+	let pattern = new RegExp(escapedWord, 'i');
+	let filteredActivities = data.filter(activity => {
+
+		let searchableContent = [
+			activity.heading,
+			activity.paragraph,
+			activity.paragraph1,
+			activity.paragraph2,
+			activity.category
+		].join(' ');
+
+		let matchesCategory = selectedCategory === 'all' ||
+			activity.category === selectedCategory;
+
+		let matchesSearch = pattern.test(searchableContent);
+
+		return matchesCategory && matchesSearch;
+	});
+
+	let sortedActivities = [...filteredActivities];
+
+	if (selectedSort === 'ascending') {
+		sortedActivities.sort((a, b) =>
+			a.heading.localeCompare(b.heading)
+		);
+	}
+	else if (selectedSort === 'descending') {
+		sortedActivities.sort((a, b) =>
+			b.heading.localeCompare(a.heading)
+		);
+	}
+	else if (selectedSort === 'category') {
+		sortedActivities.sort((a, b) =>
+			a.category.localeCompare(b.category)
+		);
+	}
+
+	displayActivities(sortedActivities, searchTerm);
+}
+
+
+searchInput.addEventListener('input', filterActivities);
+category.addEventListener('change', filterActivities);
+sortActivities.addEventListener('change', filterActivities);
+
+function highlightText(text, searchTerm) {
+	let escapedHTML = text.replace(/[&<>"']/g, character => {
+		return {
+			'&': '&amp;',
+			'<': '&lt;',
+			'>': '&gt;',
+			'"': '&quot;',
+			"'": '&#39;'
+		}[character];
+	});
+
+	if (!searchTerm) {
+		return escapedHTML;
+	}
+
+	let escapedWord = searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+	let pattern = new RegExp(`(${escapedWord})`, 'gi');
+
+	return escapedHTML.replace(pattern, '<mark>$1</mark>');
+}
