@@ -129,11 +129,12 @@ footer a:hover {
 	align-items: center;
 	justify-content: space-between;
 	margin-right: 15px;
+	margin-bottom: 10px;
 }
 .arrow {
 	display: flex;
 	flex-direction: row;
-	justify-content: center;
+	justify-content: center; 
 }
 .social-media {
 	display: flex;
@@ -177,6 +178,8 @@ header {
 	width: 100%;
 	padding: 10px 25px;
 	box-sizing: border-box;
+	max-width: 1100px;
+	margin-bottom: 50px;
 }
 .toggle-class {
 	background-color: #128D97;
@@ -184,6 +187,19 @@ header {
 }
 .first-section > h2 {
 	font-size: 16px;
+}
+.activities h2 {
+	color: #129D97;
+	padding-top: 20px;
+}
+.save-activity {
+	border: none;
+	background: transparent;
+	cursor: pointer;
+}
+.save-activity img {
+	width: 20px;
+	height: 20px;
 }
 input[type='text'] {
 	width: 100%;
@@ -199,15 +215,21 @@ input[type='text']::placeholder {
 }
 .search-container {
 	position: relative;
-	max-width: 600px;
+	max-width: 700px;
 	width: 100%;
 }
 .search-icon {
 	width: 20px;
 	position: absolute;
 	right: 15px;
-	top: 37%;
+	top: 30%;
 	
+}
+.search-button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
 }
 .first-section {
 	background-image: linear-gradient(rgba(18, 141, 151, 0.5),rgba(18, 141, 151, 0.5)), url('/images/hero.jpg');
@@ -241,29 +263,33 @@ input[type='text']::placeholder {
 }
 
 .no-results {
-    text-align: center;
-    padding: 50px 20px;
-    width: 100%;
-		text-align: center;
+	text-align: center;
+	padding: 50px 20px;
+	width: 100%;
+	text-align: center;
 }
 
 .no-results h3 {
-    color: #173B45;
-    margin-bottom: 10px;
+	color: #173B45;
+	margin-bottom: 10px;
 }
 
 .no-results p {
-    color: #666;
+	color: #666;
 }
 
 @media screen and (max-width: 900px) {
-    .activities-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
+	.activities-container {
+		grid-template-columns: repeat(2, 1fr);
+	}
 }
 
 @media screen and (max-width: 600px) {
-    .activities-container {
-        grid-template-columns: 1fr;
-    }
+	.activities-container {
+		grid-template-columns: 1fr;
+	}
+}
+.save-activity.is-saved {
+    background-color: #d8f1f0;
+    border-radius: 5px;
 }

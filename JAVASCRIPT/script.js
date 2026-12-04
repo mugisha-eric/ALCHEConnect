@@ -1,3 +1,7 @@
+let savedActivities = JSON.parse(
+    localStorage.getItem('savedActivities')
+) || [];
+
 const links = document.querySelectorAll('.highlight');
 
 links.forEach(link => {
@@ -17,7 +21,7 @@ function displayActivities(activities, searchTerm='') {
 		</div>
 	`;
 	return;
-}
+	}
   activities.forEach((activity) => {
 
 		html += `
@@ -38,7 +42,15 @@ function displayActivities(activities, searchTerm='') {
 						<a href="#">Explore activity</a>
 						<a style="text-decoration: none; margin-left: 5px;" href="#">&#10132;</a>
 					</div>
-					<div><img src="images/save-icon.jpg" alt="save icon" width="20px"></div>
+					<div>
+						<button
+							type="button"
+							class="save-activity"
+							data-activity="${activity.heading}"
+							aria-label="Save ${activity.heading}">
+							<img src="images/save-icon.jpg" alt="" width="20">
+						</button>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -125,3 +137,45 @@ function highlightText(text, searchTerm) {
 
 	return escapedHTML.replace(pattern, '<mark>$1</mark>');
 }
+
+let searchForm = document.getElementById('activity-search-form');
+
+searchForm.addEventListener('submit', (event) => {
+	event.preventDefault();
+	filterActivities();
+});
+let activitiesContainer = document.getElementById('main-activities');
+
+activitiesContainer.addEventListener('click', (event) => {
+    let saveButton = event.target.closest('.save-activity');
+
+    if (!saveButton) {
+        return;
+    }
+
+    let activityHeading = saveButton.dataset.activity;
+
+    let activity = data.find(activity =>
+        activity.heading === activityHeading
+    );
+
+    let alreadySaved = savedActivities.some(activity =>
+        activity.heading === activityHeading
+    );
+
+    if (alreadySaved) {
+        savedActivities = savedActivities.filter(activity =>
+            activity.heading !== activityHeading
+        );
+    } else {
+        savedActivities.push(activity);
+    }
+
+    localStorage.setItem(
+        'savedActivities',
+        JSON.stringify(savedActivities)
+    );
+
+    saveButton.classList.toggle('is-saved', !alreadySaved);
+    saveButton.setAttribute('aria-pressed', String(!alreadySaved));
+});

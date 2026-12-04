@@ -29,8 +29,12 @@
       <h1>Explore Campus Activities</h1>
       <h2>Find your people. Try something new. Make campus life yours.</h2>
       <div class="search-container">
-        <input type="text" id="activity-search" placeholder="Search activities...">
-        <img class="search-icon" src="images/search-icon.jpg" alt="search icon">
+        <form id="activity-search-form">
+          <input type="text" id="activity-search" placeholder="Search activities...">
+          <button type="submit" class="search-button">
+              <img src="images/search-icon.jpg" alt="Search" class="search-icon">
+          </button>
+        </form>
       </div>
       <div class="category-filter">
         <label for="category-filter">Filter by category:</label>
@@ -56,7 +60,7 @@
     </div>
     </section>
     <section class="activities">
-      <h2 style="color: #129D97">Discover Campus Activities</h2>
+      <h2>Discover Campus Activities</h2>
       <div class="activities-container" id="main-activities"></div>
     </section>
   </main>
