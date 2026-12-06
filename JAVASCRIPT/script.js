@@ -1,6 +1,3 @@
-let savedActivities = JSON.parse(
-    localStorage.getItem('savedActivities')
-) || [];
 
 const links = document.querySelectorAll('.highlight');
 
@@ -148,6 +145,11 @@ let activitiesContainer = document.getElementById('main-activities');
 
 activitiesContainer.addEventListener('click', (event) => {
     let saveButton = event.target.closest('.save-activity');
+	localStorage.setItem(
+    'savedActivities',
+    JSON.stringify(savedActivities)
+	);
+	updateSavedCount();
 
     if (!saveButton) {
         return;
@@ -178,4 +180,16 @@ activitiesContainer.addEventListener('click', (event) => {
 
     saveButton.classList.toggle('is-saved', !alreadySaved);
     saveButton.setAttribute('aria-pressed', String(!alreadySaved));
+	updateSavedCount();
 });
+function updateSavedCount() {
+    let savedCount = document.getElementById('saved-count');
+
+    if (savedCount) {
+        savedCount.textContent = savedActivities.length;
+    }
+}
+let savedActivities = JSON.parse(
+    localStorage.getItem('savedActivities')
+) || [];
+updateSavedCount();
