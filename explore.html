@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover campus activities at ALCHE Connect. Explore student clubs, events, sports, technology, wellness and cultural activities through smart search and filters.">
+  <title>ALCHEConnect | Explore</title>
+  <link rel="stylesheet" href="CSS/explore.css">
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <script src="JAVASCRIPT/data.js" defer></script>
+  <script src="JAVASCRIPT/script.js" defer></script>
+</head>
+<body>
+  <header>
+      <div><h1>ALCHE Connect</h1></div>
+      <div>
+        <nav>
+          <a class="highlight" href="#">Home</a>
+          <a class="highlight" href="explore.html">Explore</a>
+          <a class="highlight" href="#">Details</a>
+          <a class="highlight" href="#">Register Interest</a>
+          <a class="highlight" href="activities.html">
+            My Activities
+            <span id="saved-count" class="notification-badge">0</span>
+          </a>
+          <a class="highlight" href="#">About</a>
+          <a class="highlight" href="#">Contact</a>
+        </nav>
+      </div>
+  </header>
+  <main>
+    <section class="first-section">
+      <h1>Explore Campus Activities</h1>
+      <h2>Find your people. Try something new. Make campus life yours.</h2>
+      <div class="search-container">
+        <form id="activity-search-form">
+          <input type="text" id="activity-search" placeholder="Search activities...">
+          <button type="submit" class="search-button">
+              <img src="images/search-icon.jpg" alt="Search" class="search-icon">
+          </button>
+        </form>
+      </div>
+      <div class="category-filter">
+        <label for="category-filter">Filter by category:</label>
+
+        <select id="category-filter">
+            <option value="all">All Categories</option>
+            <option value="Technology">Technology</option>
+            <option value="Arts">Arts</option>
+            <option value="Sports">Sports</option>
+            <option value="Wellness">Wellness</option>
+            <option value="Entrepreneurship">Entrepreneurship</option>
+        </select>
+      </div>
+      <div class="sorting-container">
+        <label for="sort-activities">Sort activities:</label>
+
+        <select id="sort-activities">
+            <option value="default">Default order</option>
+            <option value="ascending">Alphabetical (A-Z)</option>
+            <option value="descending">Reverse alphabetical (Z-A)</option>
+            <option value="category">Category (A-Z)</option>
+        </select>
+    </div>
+    </section>
+    <section class="activities">
+      <h2>Discover Campus Activities</h2>
+      <div class="activities-container" id="main-activities"></div>
+    </section>
+  </main>
+  <footer>
+      <div class="footer-container">
+        <div>
+            <div>
+              <h1>ALCHE Connect</h1>
+              <p>African Leadership College of Higher Education</p>
+              <p>Beau Plan, Pamplemousses, Mauritius</p>
+              <p>Campus Desk&colon; Maps &middot; Songhai &middot; Kongo &middot; Aksum</p>
+              <p>Email: email_alche@alueducation.com</p>
+            </div>
+          <div>
+              <h2 class="links">Useful Links</h2>
+              <ul>
+                  <li><a href="#">Home</a></li>
+                  <li><a href="#">Explore</a></li>
+                  <li><a href="#">My Activities</a></li>
+                  <li><a href="#">Contact</a></li>
+              </ul>
+          </div>
+          <div>
+              <h2 class="links">Campus Activities</h2>
+              <ul>
+                  <li><a href="#">Football League</a></li>
+                  <li><a href="#">Students Venture</a></li>
+                  <li><a href="#">Wellness &amp; Counselling</a></li>
+                  <li><a href="#">Afrobeats Dance</a></li>
+              </ul>
+          </div>
+          <div>
+              <div>
+                  <h2>Stay Connected</h2>
+                  <p>Follow ALCHE student life, weekly assemblies,</p>
+                  <p>inter-hall tournaments and campus ventures</p>
+                  <p>powered by The Spotlight</p>
+              </div>
+              <div class="social-media">
+                <a href="#" aria-label="Follow us on X"><img alt="X - logo" src="images/twitter-logo.jpg"></a>
+                <a href="#" aria-label="Join our WhatsApp community"><img alt="whatsapp logo" src="images/whatsapp-logo.jpg"></a>
+                <a href="#" aria-label="Folloe us on instagram"><img alt="instagram logo" src="images/instagram-logo.jpg"></a>
+                <a href="#" aria-label="Follow us on LinkedIn"><img alt="linkedin logo" src="images/linkedin-logo.jpg"></a>
+              </div>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">&copy; Copyright ALCHE Connect. All Rights Reserved</div>
+    </footer>
+  </body>
+</html>
