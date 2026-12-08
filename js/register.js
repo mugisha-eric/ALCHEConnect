@@ -3,6 +3,8 @@
 
 $(function () {
   const $form = $("#registerForm");
+  const $programme = $("#programme");
+  const $year = $("#year");
 
   // Show or clear one field's error, and tell screen readers whether it's invalid.
   function showError($field, $errorEl, message) {
@@ -24,6 +26,44 @@ $(function () {
     });
   });
 
+  // Programme data: each programme and how many years it lasts.
+  const PROGRAMMES = {
+    cs:  { name: "Computer Science",                    years: 4 },
+    ibt: { name: "International Business Trade",        years: 4 },
+    bel: { name: "Business Entrepreneurial Leadership", years: 3 },
+    se:  { name: "Software Engineering",                years: 3 }
+  };
+
+  // Fill the programme dropdown from the data.
+  Object.keys(PROGRAMMES).forEach(function (key) {
+    $("<option>").val(key).text(PROGRAMMES[key].name).appendTo($programme);
+  });
+
+  // When the programme changes, rebuild the year options to match its length.
+  $programme.on("change", function () {
+    const programme = PROGRAMMES[$programme.val()];
+    const previousYear = Number($year.val());
+
+    $year.empty();
+
+    if (!programme) {
+      $("<option>").val("").text("Choose your programme first").appendTo($year);
+      $year.prop("disabled", true);
+      return;
+    }
+
+    $("<option>").val("").text("Choose your year").appendTo($year);
+    for (let year = 1; year <= programme.years; year++) {
+      $("<option>").val(year).text("Year " + year).appendTo($year);
+    }
+    $year.prop("disabled", false);
+
+    // Keep the chosen year if it still exists (e.g. Year 2 stays when switching CS → SE).
+    if (previousYear && previousYear <= programme.years) {
+      $year.val(previousYear);
+    }
+  });
+
   $form.on("submit", function (event) {
     event.preventDefault(); // stop the page from reloading
 
@@ -35,7 +75,10 @@ $(function () {
       if (message && !firstInvalid) firstInvalid = item.$field;
     });
 
-    const $year = $("#year");
+    const programmeMessage = $programme.val() === "" ? "Please choose your programme." : "";
+    showError($programme, $("#programmeError"), programmeMessage);
+    if (programmeMessage && !firstInvalid) firstInvalid = $programme;
+
     const yearMessage = $year.val() === "" ? "Please choose your year of study." : "";
     showError($year, $("#yearError"), yearMessage);
     if (yearMessage && !firstInvalid) firstInvalid = $year;
@@ -57,7 +100,8 @@ $(function () {
     }).get().join(", ");
 
     $("#confirmationText").text(
-      `Thanks, ${firstName}! We've noted your interest in: ${interests}. ` +
+      `Thanks, ${firstName}! We've noted your interest in: ${interests}, ` +
+      `as a Year ${$year.val()} ${PROGRAMMES[$programme.val()].name} student. ` +
       "This is a demo, so nothing was sent anywhere."
     );
 

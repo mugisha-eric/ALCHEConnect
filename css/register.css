@@ -62,7 +62,7 @@ button:focus-visible, a:focus-visible {
 .error-message:not(:empty)::before { content: "⚠ "; }
 
 /* Checkboxes stack on phones, two columns on wider screens */
-fieldset label {
+fieldset:nth-of-type(2) label {
   display: flex;
   align-items: center;
   gap: 0.5rem;
