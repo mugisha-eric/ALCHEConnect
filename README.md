@@ -13,4 +13,6 @@ I will also like to acknowledge the use of Artifitia Intelligence (AI) for learn
 
 ## Representative GitHub contributions:
 - Pull Request: 
-- Rpresentative commit:  
+- Rpresentative commit:
+
+Author: Ngum Diom Meg
