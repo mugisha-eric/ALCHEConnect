@@ -22,7 +22,7 @@ function displayActivities(activities, searchTerm='') {
   activities.forEach((activity) => {
 
 		html += `
-			<div class="activity-card">
+			<div class="activity-card" id="${activity.id}">
 			<div><img class="coding-session-image" src="${activity.image}" alt="${activity.alt}"></div>
 			<div class="card-text">
 				<h3>${highlightText(activity.heading, searchTerm)}</h3>
