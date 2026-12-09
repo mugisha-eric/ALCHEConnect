@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Activity Details - ALCHE Connect</title>
+  <meta name="description" content="Details, schedule and location for an ALCHE campus activity.">
+
+  <!-- Favicons -->
+  <link href="img/favicon.png" rel="icon">
+  <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files (same as index.html) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS, then this page's own CSS (order matters) -->
+  <link href="css/main.css" rel="stylesheet">
+  <link href="css/details.css" rel="stylesheet">
+</head>
+
+<body class="details-page">
+
+  <a class="visually-hidden-focusable" href="#main-content">Skip to main content</a>
+
+  <!-- layout.js fills this in -->
+  <header id="header" class="header sticky-top"></header>
+
+  <main class="main" id="main-content">
+    <section class="section">
+      <div class="container">
+
+        <nav aria-label="Breadcrumb" class="mb-4">
+          <a href="explore.html">Explore</a>
+          <span aria-hidden="true">/</span>
+          <span id="crumb-name">Activity</span>
+        </nav>
+
+        <!-- details.js fills this in when ?id= is valid -->
+        <article id="activity-detail"></article>
+
+        <!-- shown when ?id= is missing or unknown -->
+        <div id="detail-empty" hidden>
+          <h1 class="h3">Choose an activity</h1>
+          <p>We couldn't find that activity. Browse the list and pick one.</p>
+          <a class="btn btn-primary" href="explore.html">Go to Explore</a>
+        </div>
+
+        <noscript><p>This page needs JavaScript to show activity details.</p></noscript>
+
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="footer"></footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <!-- Vendor JS Files (same as index.html) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@srexi/purecounterjs/dist/purecounter_vanilla.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/waypoints/lib/noframework.waypoints.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
+
+  <!-- Team scripts: ORDER MATTERS -->
+  <script src="js/layout.js"></script>     <!-- header must exist before main.js runs -->
+  <script src="js/data.js"></script>       <!-- defines `activities` -->
+  <script src="js/shortlist.js"></script>  <!-- defines isShortlisted, add, remove -->
+
+  <!-- Template JS -->
+  <script src="js/main.js"></script>
+
+  <!-- This page's script, last -->
+  <script src="js/details.js"></script>
+
+</body>
+</html>
