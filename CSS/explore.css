@@ -130,6 +130,10 @@ input[type='text']::placeholder {
     width: 20px;
     height: 20px;
 }
+.heading-two {
+	text-align: center;
+	font-weight: 24px;
+}
 
 /* FILTER AND SORT */
 
@@ -363,6 +367,9 @@ footer a:hover {
     .footer-container > div {
         grid-template-columns: repeat(2, 1fr);
     }
+	.heading-two {
+		text-align: center;
+		font-weight: 16px;
 }
 
 /* MOBILE RESPONSIVENESS */
@@ -390,14 +397,23 @@ footer a:hover {
     .first-section {
         min-height: 220px;
         padding: 25px 15px;
+		background-image: linear-gradient(rgba(18, 141, 151, 0.5),rgba(18, 141, 151, 0.5)), url('/images/hero.jpg');
+		background-position: center;
+		background-repeat: no-repeat;
+		background-size: cover;
+		background-color: #128D97;
+		margin-left: 20px;
+		margin-right: 20px;
     }
     .first-section h2 {
         text-align: center;
         font-size: 15px;
     }
     .search-container {
-        width: 100%;
+        width: 500px;
         padding: 0 5px;
+		text-align: center;
+
     }
     input[type='text'] {
         font-size: 14px;
@@ -428,8 +444,9 @@ footer a:hover {
     }
     #category-filter,
     #sort-activities {
-        width: 100%;
+        width: 200px;
         max-width: 300px;
+		justify-content: space-around;
     }
     .footer-container > div {
         grid-template-columns: 1fr;
@@ -445,4 +462,12 @@ footer a:hover {
     .copyright {
         font-size: 11px;
     }
+	.filter-sort {
+		width: 500px;	
+	}
+	.heading-two {
+		font-weight: 10px;
+		text-align: center;
+	}
+}
 }
