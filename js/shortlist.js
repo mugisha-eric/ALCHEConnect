@@ -1,60 +1,87 @@
-// Shortlist: saves activity ids in localStorage under 'alcheShortlist'
-// and keeps the nav count badge in sync. Used by Explore, Details and My Activities.
 
 const Shortlist = (function () {
-  const KEY = "alcheShortlist";
+    const KEY = "alcheShortlist";
 
-  // Read the saved list. If storage is empty, broken or blocked, start with an empty array.
-  function getAll() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(KEY));
-      return Array.isArray(saved) ? saved : [];
-    } catch (error) {
-      return [];
+    function getAll() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(KEY));
+            return Array.isArray(saved) ? saved : [];
+        } catch (error) {
+            return [];
+        }
     }
-  }
 
-  function save(ids) {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(ids));
-    } catch (error) {
-      // Storage can be full or blocked; the page still works, the list just won't persist.
+    function updateCount() {
+        const count = getAll().length;
+        const badge = document.getElementById("shortlistCount");
+
+        if (badge) {
+            badge.textContent = count;
+            badge.setAttribute(
+                "aria-label",
+                count + (count === 1
+                    ? " shortlisted activity"
+                    : " shortlisted activities")
+            );
+        }
     }
-    updateCount();
-    // Tell the current page the list changed (the browser's "storage" event only fires in other tabs).
-    $(document).trigger("shortlist:change", [ids]);
-  }
 
-  function has(id) {
-    return getAll().includes(id);
-  }
+    function save(ids) {
+        try {
+            localStorage.setItem(KEY, JSON.stringify(ids));
+        } catch (error) {
+            console.warn("Could not save shortlist:", error);
+        }
 
-  function add(id) {
-    const ids = getAll();
-    if (!ids.includes(id)) {
-      ids.push(id);
-      save(ids);
+        updateCount();
+
+        document.dispatchEvent(
+            new CustomEvent("shortlist:change", {
+                detail: { ids: ids }
+            })
+        );
     }
-  }
 
-  function remove(id) {
-    save(getAll().filter(function (savedId) { return savedId !== id; }));
-  }
+    function has(id) {
+        return getAll().includes(id);
+    }
 
-  // Update the badge text, and give screen readers a full sentence instead of a bare number.
-  function updateCount() {
-    const count = getAll().length;
-    $("#shortlistCount")
-      .text(count)
-      .attr("aria-label", count + (count === 1 ? " shortlisted activity" : " shortlisted activities"));
-  }
+    function add(id) {
+        const ids = getAll();
 
-  // Keep the badge in sync if the shortlist changes in another tab.
-  window.addEventListener("storage", function (event) {
-    if (event.key === KEY) updateCount();
-  });
+        if (!ids.includes(id)) {
+            ids.push(id);
+            save(ids);
+        }
+    }
 
-  $(updateCount); // run once when the page loads
+    function remove(id) {
+        save(getAll().filter(savedId => savedId !== id));
+    }
 
-  return { getAll: getAll, has: has, add: add, remove: remove, updateCount: updateCount };
+    window.addEventListener("storage", function (event) {
+        if (event.key === KEY) {
+            updateCount();
+
+            document.dispatchEvent(
+                new CustomEvent("shortlist:change", {
+                    detail: { ids: getAll() }
+                })
+            );
+        }
+    });
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", updateCount);
+    } else {
+        updateCount();
+    }
+
+    return {
+        getAll,
+        has,
+        add,
+        remove,
+        updateCount
+    };
 })();

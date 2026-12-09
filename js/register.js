@@ -1,111 +1,307 @@
-// Register Interest form: runs the validators, shows accessible errors,
-// and displays a local confirmation (nothing is sent anywhere).
 
 $(function () {
-  const $form = $("#registerForm");
-  const $programme = $("#programme");
-  const $year = $("#year");
+    "use strict";
 
-  // Show or clear one field's error, and tell screen readers whether it's invalid.
-  function showError($field, $errorEl, message) {
-    $errorEl.text(message);
-    $field.attr("aria-invalid", message ? "true" : "false");
-  }
+    // Form elements
+    const $form = $("#registerForm");
+    const $fullName = $("#fullName");
+    const $email = $("#email");
+    const $studentId = $("#studentId");
+    const $programme = $("#programme");
+    const $year = $("#year");
+    const $interests = $("input[name='interests']");
+    const $confirmation = $("#confirmation");
 
-  // Each entry links a field to its validator and its error element.
-  const textFields = [
-    { $field: $("#fullName"),  $error: $("#fullNameError"),  validate: validateName },
-    { $field: $("#email"),     $error: $("#emailError"),     validate: validateEmail },
-    { $field: $("#studentId"), $error: $("#studentIdError"), validate: validateStudentId }
-  ];
+    // Programme information
+    const PROGRAMMES = {
+        cs: {
+            name: "Computer Science",
+            years: 4
+        },
+        ibt: {
+            name: "International Business Trade",
+            years: 4
+        },
+        bel: {
+            name: "Business Entrepreneurial Leadership",
+            years: 3
+        },
+        se: {
+            name: "Software Engineering",
+            years: 3
+        }
+    };
 
-  // Re-check a field when the user leaves it, so they get feedback before submitting.
-  textFields.forEach(function (item) {
-    item.$field.on("blur", function () {
-      showError(item.$field, item.$error, item.validate(item.$field.val()));
+    // Validation rules
+    function validateName(value) {
+        const name = value.trim();
+
+        if (!name) {
+            return "Please enter your full name.";
+        }
+
+        if (name.length < 2) {
+            return "Your name must contain at least 2 characters.";
+        }
+
+        if (!/^[\p{L}][\p{L}\s'-]*$/u.test(name)) {
+            return "Please enter a valid name.";
+        }
+
+        return "";
+    }
+
+    function validateEmail(value) {
+        const email = value.trim();
+
+        if (!email) {
+            return "Please enter your student email.";
+        }
+
+        if (!/^[a-zA-Z0-9._%+-]+@alustudent\.com$/i.test(email)) {
+            return "Use your student email (e.g. firstname.lastname@alustudent.com).";
+        }
+
+        return "";
+    }
+
+    function validateStudentId(value) {
+        const studentId = value.trim();
+
+        if (!studentId) {
+            return "Please enter your student ID.";
+        }
+
+        if (!/^\d{10}$/.test(studentId)) {
+            return "Your student ID must contain exactly 10 digits.";
+        }
+
+        return "";
+    }
+
+    // Display or clear a field's validation error.
+    function showError($field, $error, message) {
+        $error.text(message);
+
+        $field.attr("aria-invalid", message ? "true" : "false");
+    }
+
+    // Validate a single field.
+    function validateField($field, $error, validator) {
+        const message = validator($field.val());
+
+        showError($field, $error, message);
+
+        return message;
+    }
+
+    // Field validation configuration.
+    const textFields = [
+        {
+            field: $fullName,
+            error: $("#fullNameError"),
+            validator: validateName
+        },
+        {
+            field: $email,
+            error: $("#emailError"),
+            validator: validateEmail
+        },
+        {
+            field: $studentId,
+            error: $("#studentIdError"),
+            validator: validateStudentId
+        }
+    ];
+
+    // Populate programme options.
+    Object.entries(PROGRAMMES).forEach(function ([key, programme]) {
+        $("<option>")
+            .val(key)
+            .text(programme.name)
+            .appendTo($programme);
     });
-  });
 
-  // Programme data: each programme and how many years it lasts.
-  const PROGRAMMES = {
-    cs:  { name: "Computer Science",                    years: 4 },
-    ibt: { name: "International Business Trade",        years: 4 },
-    bel: { name: "Business Entrepreneurial Leadership", years: 3 },
-    se:  { name: "Software Engineering",                years: 3 }
-  };
+    // Populate year options based on the selected programme.
+    $programme.on("change", function () {
+        const selectedProgramme = PROGRAMMES[$programme.val()];
+        const previousYear = $year.val();
 
-  // Fill the programme dropdown from the data.
-  Object.keys(PROGRAMMES).forEach(function (key) {
-    $("<option>").val(key).text(PROGRAMMES[key].name).appendTo($programme);
-  });
+        $year.empty();
 
-  // When the programme changes, rebuild the year options to match its length.
-  $programme.on("change", function () {
-    const programme = PROGRAMMES[$programme.val()];
-    const previousYear = Number($year.val());
+        if (!selectedProgramme) {
+            $year
+                .append(
+                    $("<option>")
+                        .val("")
+                        .text("Choose your programme first")
+                )
+                .prop("disabled", true);
 
-    $year.empty();
+            showError($year, $("#yearError"), "");
+            return;
+        }
 
-    if (!programme) {
-      $("<option>").val("").text("Choose your programme first").appendTo($year);
-      $year.prop("disabled", true);
-      return;
-    }
+        $year.append(
+            $("<option>")
+                .val("")
+                .text("Choose your year")
+        );
 
-    $("<option>").val("").text("Choose your year").appendTo($year);
-    for (let year = 1; year <= programme.years; year++) {
-      $("<option>").val(year).text("Year " + year).appendTo($year);
-    }
-    $year.prop("disabled", false);
+        for (let year = 1; year <= selectedProgramme.years; year++) {
+            $year.append(
+                $("<option>")
+                    .val(year)
+                    .text("Year " + year)
+            );
+        }
 
-    // Keep the chosen year if it still exists (e.g. Year 2 stays when switching CS → SE).
-    if (previousYear && previousYear <= programme.years) {
-      $year.val(previousYear);
-    }
-  });
+        $year.prop("disabled", false);
 
-  $form.on("submit", function (event) {
-    event.preventDefault(); // stop the page from reloading
+        // Preserve the year if it is valid for the new programme.
+        if (previousYear && Number(previousYear) <= selectedProgramme.years) {
+            $year.val(previousYear);
+        }
 
-    let firstInvalid = null;
+        showError($programme, $("#programmeError"), "");
+        showError($year, $("#yearError"), "");
+    });
 
+    // Validate text fields when the user leaves them.
     textFields.forEach(function (item) {
-      const message = item.validate(item.$field.val());
-      showError(item.$field, item.$error, message);
-      if (message && !firstInvalid) firstInvalid = item.$field;
+        item.field.on("blur", function () {
+            validateField(
+                item.field,
+                item.error,
+                item.validator
+            );
+        });
+
+        // Clear the error once the field becomes valid.
+        item.field.on("input", function () {
+            if (item.field.attr("aria-invalid") === "true") {
+                validateField(
+                    item.field,
+                    item.error,
+                    item.validator
+                );
+            }
+        });
     });
 
-    const programmeMessage = $programme.val() === "" ? "Please choose your programme." : "";
-    showError($programme, $("#programmeError"), programmeMessage);
-    if (programmeMessage && !firstInvalid) firstInvalid = $programme;
+    // Clear select errors when the user makes a selection.
+    $programme.add($year).on("change", function () {
+        if ($(this).val()) {
+            const errorId = $(this).attr("id") + "Error";
+            showError($(this), $("#" + errorId), "");
+        }
+    });
 
-    const yearMessage = $year.val() === "" ? "Please choose your year of study." : "";
-    showError($year, $("#yearError"), yearMessage);
-    if (yearMessage && !firstInvalid) firstInvalid = $year;
+    // Clear interest error when at least one option is selected.
+    $interests.on("change", function () {
+        if ($interests.is(":checked")) {
+            $("#interestsError").text("");
+        }
+    });
 
-    const $checked = $("input[name='interests']:checked");
-    const interestsMessage = $checked.length === 0 ? "Please choose at least one interest." : "";
-    $("#interestsError").text(interestsMessage);
-    if (interestsMessage && !firstInvalid) firstInvalid = $("input[name='interests']").first();
+    // Form submission.
+    $form.on("submit", function (event) {
+        event.preventDefault();
 
-    if (firstInvalid) {
-      firstInvalid.trigger("focus");
-      return;
-    }
+        let firstInvalid = null;
 
-    // All valid: build the confirmation with .text() so user input is never treated as HTML.
-    const firstName = $("#fullName").val().trim().split(" ")[0];
-    const interests = $checked.map(function () {
-      return $(this).parent().text().trim();
-    }).get().join(", ");
+        // Validate text fields.
+        textFields.forEach(function (item) {
+            const message = validateField(
+                item.field,
+                item.error,
+                item.validator
+            );
 
-    $("#confirmationText").text(
-      `Thanks, ${firstName}! We've noted your interest in: ${interests}, ` +
-      `as a Year ${$year.val()} ${PROGRAMMES[$programme.val()].name} student. ` +
-      "This is a demo, so nothing was sent anywhere."
-    );
+            if (message && !firstInvalid) {
+                firstInvalid = item.field;
+            }
+        });
 
-    $form.prop("hidden", true);
-    $("#confirmation").prop("hidden", false).trigger("focus");
-  });
+        // Validate programme.
+        const programmeMessage = PROGRAMMES[$programme.val()]
+            ? ""
+            : "Please choose your programme.";
+
+        showError(
+            $programme,
+            $("#programmeError"),
+            programmeMessage
+        );
+
+        if (programmeMessage && !firstInvalid) {
+            firstInvalid = $programme;
+        }
+
+        // Validate year.
+        const selectedProgramme = PROGRAMMES[$programme.val()];
+
+        const validYear = selectedProgramme &&
+            Number.isInteger(Number($year.val())) &&
+            Number($year.val()) >= 1 &&
+            Number($year.val()) <= selectedProgramme.years;
+
+        const yearMessage = validYear
+            ? ""
+            : "Please choose a valid year of study.";
+
+        showError(
+            $year,
+            $("#yearError"),
+            yearMessage
+        );
+
+        if (yearMessage && !firstInvalid) {
+            firstInvalid = $year;
+        }
+
+        // Validate interests.
+        const $checkedInterests = $interests.filter(":checked");
+
+        const interestsMessage = $checkedInterests.length
+            ? ""
+            : "Please choose at least one interest.";
+
+        $("#interestsError").text(interestsMessage);
+
+        if (interestsMessage && !firstInvalid) {
+            firstInvalid = $interests.first();
+        }
+
+        // Focus the first invalid field.
+        if (firstInvalid) {
+            firstInvalid.trigger("focus");
+            return;
+        }
+
+        // Get selected interests.
+        const interests = $checkedInterests.map(function () {
+            return $(this).parent().text().trim();
+        }).get();
+
+        // Get the user's first name.
+        const firstName = $fullName.val().trim().split(/\s+/)[0];
+
+        // Build the local confirmation.
+        $("#confirmationText").text(
+            `Thanks, ${firstName}! We've noted your interest in: ` +
+            `${interests.join(", ")}. ` +
+            `You selected Year ${$year.val()} ` +
+            `${selectedProgramme.name}. ` +
+            "This is a demo, so nothing was sent anywhere."
+        );
+
+        // Hide the form and display confirmation.
+        $form.prop("hidden", true);
+        $confirmation.prop("hidden", false);
+
+        // Move keyboard focus to the confirmation.
+        $confirmation.trigger("focus");
+    });
+
 });

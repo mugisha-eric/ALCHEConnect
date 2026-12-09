@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Here is where you register your interest in ALCHE Campus Activities!">
+    <title>Register Interest | ALCHEConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/register.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top" aria-label="Main navigation">
+        <div class="container py-2"><a class="navbar-brand fs-4" href="index.html"><span class="brand-mark"
+                    aria-hidden="true">A</span>ALCHEConnect</a><button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false"
+                aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="explore.html">Explore</a></li>
+
+                    <li class="nav-item"><a class="nav-link active" href="register-interest.html">Register Interest</a></li>
+                    <li class="nav-item"><a class="nav-link shortlist-link" href="my-activities.html">My Activities
+                            <span id="shortlistCount" class="badge rounded-pill count-badge"
+                                aria-label="0 shortlisted activities">0</span></a></li>
+                    <li class="nav-item"><a class="nav-link" aria-current="page" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" aria-current="page" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main id="main">
+        <h1>Register your interest</h1>
+        <p>Tell us what you'd like to join. This is a demo, so nothing you enter is sent anywhere.</p>
+        <form id="registerForm" novalidate>
+            <fieldset>
+                <legend>Your details</legend>
+                <div class="form-field">
+                    <label for="fullName">Full name</label>
+                    <input type="text" id="fullName" name="fullName" autocomplete="name"
+                        aria-describedby="fullNameError" required>
+                    <p class="error-message" id="fullNameError"></p>
+                </div>
+                <div class="form-field">
+                    <label for="email">Student email</label>
+                    <p class="hint" id="emailHint">Example: firstname.lastname@alustudent.com</p>
+                    <input type="email" id="email" name="email" autocomplete="email"
+                        aria-describedby="emailHint emailError" required>
+                    <p class="error-message" id="emailError"></p>
+                </div>
+                <div class="form-field">
+                    <label for="studentId">Student ID</label>
+                    <p class="hint" id="studentIdHint">Your 10-digit student number</p>
+                    <input type="text" id="studentId" name="studentId" inputmode="numeric"
+                        aria-describedby="studentIdHint studentIdError" required>
+                    <p class="error-message" id="studentIdError"></p>
+                </div>
+                <div class="form-field">
+                    <label for="programme">Programme</label>
+                    <select id="programme" name="programme" aria-describedby="programmeError" required>
+                        <option value="">Choose your programme</option>
+                    </select>
+                    <p class="error-message" id="programmeError"></p>
+                </div>
+                <div class="form-field">
+                    <label for="year">Year of study</label>
+                    <select id="year" name="year" aria-describedby="yearError" required disabled>
+                        <option value="">Choose your programme first</option>
+                    </select>
+                    <p class="error-message" id="yearError"></p>
+                </div>
+            </fieldset>
+            <fieldset aria-describedby="interestsError">
+                <legend>What are you interested in?</legend>
+                <label><input type="checkbox" name="interests" value="sports"> Sports</label>
+                <label><input type="checkbox" name="interests" value="arts"> Arts and culture</label>
+                <label><input type="checkbox" name="interests" value="tech"> Tech and innovation</label>
+                <label><input type="checkbox" name="interests" value="community"> Community and volunteering</label>
+                <p class="error-message" id="interestsError"></p>
+            </fieldset>
+            <div class="form-field">
+                <label for="message">Anything you'd like us to know? (optional)</label>
+                <textarea id="message" name="message" rows="4"></textarea>
+            </div>
+            <button type="submit">Register my interest</button>
+        </form>
+        <section id="confirmation" hidden tabindex="-1" aria-labelledby="confirmationTitle">
+            <h2 id="confirmationTitle">You're registered!</h2>
+            <p id="confirmationText"></p>
+        </section>
+    </main>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/validators.js"></script>
+    <script src="js/shortlist.js"></script>
+    <script src="js/register.js"></script>
+</body>
+
+</html>

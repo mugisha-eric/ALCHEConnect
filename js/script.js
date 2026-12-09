@@ -36,8 +36,15 @@ function displayActivities(activities, searchTerm='') {
 				</div>
 				<div class="explore-save-activity">
 					<div class="arrow">
-						<a href="#">Explore activity</a>
-						<a style="text-decoration: none; margin-left: 5px;" href="#">&#10132;</a>
+						<a href="details.html?id=${encodeURIComponent(activity.id)}">
+							Explore activity
+						</a>
+
+						<a
+							href="details.html?id=${encodeURIComponent(activity.id)}"
+							aria-label="View ${activity.heading} details">
+							&#10132;
+						</a>
 					</div>
 					<div>
 						<button

@@ -24,26 +24,35 @@
   <link href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" rel="stylesheet">
 
   <!-- Main CSS, then this page's own CSS (order matters) -->
-  <link href="css/main.css" rel="stylesheet">
-  <link href="css/details.css" rel="stylesheet">
+  <link href="CSS/main.css" rel="stylesheet">
+  <link href="CSS/details.css" rel="stylesheet">
 </head>
 
 <body class="details-page">
-
-  <a class="visually-hidden-focusable" href="#main-content">Skip to main content</a>
-
-  <!-- layout.js fills this in -->
-  <header id="header" class="header sticky-top"></header>
+  <nav class="navbar navbar-expand-lg sticky-top" aria-label="Main navigation">
+    <div class="container py-2"><a class="navbar-brand fs-4" href="index.html"><span class="brand-mark"
+          aria-hidden="true">A</span>ALCHEConnect</a><button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false"
+        aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="explore.html">Explore</a></li>
+          
+          <li class="nav-item"><a class="nav-link" href="register-interest.html">Register Interest</a></li>
+          <li class="nav-item"><a class="nav-link shortlist-link" href="my-activities.html">My Activities <span
+                id="shortlistCount" class="badge rounded-pill count-badge"
+                aria-label="0 shortlisted activities">0</span></a></li>
+          <li class="nav-item"><a class="nav-link" aria-current="page" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" aria-current="page" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
   <main class="main" id="main-content">
     <section class="section">
       <div class="container">
-
-        <nav aria-label="Breadcrumb" class="mb-4">
-          <a href="explore.html">Explore</a>
-          <span aria-hidden="true">/</span>
-          <span id="crumb-name">Activity</span>
-        </nav>
 
         <!-- details.js fills this in when ?id= is valid -->
         <article id="activity-detail"></article>
@@ -61,18 +70,27 @@
     </section>
   </main>
 
-  <footer id="footer" class="footer"></footer>
-
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Preloader -->
-  <div id="preloader">
-    <div></div>
-    <div></div>
-    <div></div>
-    <div></div>
-  </div>
+  <footer class="pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-md-6 col-lg-5"><a class="footer-brand fs-4" href="index.html"><span class="brand-mark"
+              aria-hidden="true">A</span>ALCHEConnect</a>
+          <p class="small mt-3 mb-0">Helping students turn campus life into a community they belong to.</p>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+          <p class="fw-bold small text-dark">Discover</p><a class="footer-link d-block small mb-2"
+            href="explore.html">Explore activities</a><a class="footer-link d-block small" href="my-activities.html">My
+            Activities</a>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+          <p class="fw-bold small text-dark">Connect</p><a class="footer-link d-block small mb-2"
+            href="about.html">About us</a><a class="footer-link d-block small" href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="border-top pt-4 d-flex flex-column flex-sm-row justify-content-between gap-2 small"><span>© 2026
+          ALCHEConnect. Student life, connected.</span><span>Designed for the ALCHEConnect project.</span></div>
+    </div>
+  </footer>
 
   <!-- Vendor JS Files (same as index.html) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
@@ -85,12 +103,8 @@
   <script src="https://cdn.jsdelivr.net/npm/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
 
   <!-- Team scripts: ORDER MATTERS -->
-  <script src="js/layout.js"></script>     <!-- header must exist before main.js runs -->
   <script src="js/data.js"></script>       <!-- defines `activities` -->
   <script src="js/shortlist.js"></script>  <!-- defines isShortlisted, add, remove -->
-
-  <!-- Template JS -->
-  <script src="js/main.js"></script>
 
   <!-- This page's script, last -->
   <script src="js/details.js"></script>
