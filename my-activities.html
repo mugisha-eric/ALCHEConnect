@@ -1,0 +1,942 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Activities | ALCHE Connect</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        :root {
+            --primary: #009B83;
+            --primary-dark: #00836F;
+            --dark: #192925;
+            --muted: #707775;
+            --light: #F5F9F8;
+            --border: #E7EFEC;
+        }
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #fff;
+            color: var(--dark);
+        }
+
+        /* Navigation */
+
+        .navbar {
+            min-height: 88px;
+            background: rgba(255,255,255,0.97);
+            border-bottom: 1px solid #edf0ef;
+        }
+
+        .navbar-brand {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--dark) !important;
+            letter-spacing: -1px;
+        }
+
+        .navbar-nav .nav-link {
+            color: #292e2c;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 12px 15px !important;
+            transition: color .2s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--primary);
+        }
+
+        .shortlist-nav-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            color: white;
+            font-size: 10px;
+            min-width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            margin-left: 4px;
+        }
+
+        /* Page header */
+
+        .page-header {
+            background:
+                radial-gradient(circle at 90% 10%, #e7f5f1 0, transparent 35%),
+                linear-gradient(120deg, #ffffff, #f6faf9);
+            padding: 75px 0 65px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .eyebrow {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .page-title {
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 800;
+            letter-spacing: -1.8px;
+            margin: 12px 0;
+        }
+
+        .page-description {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        /* Count summary */
+
+        .summary-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px 28px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            box-shadow: 0 8px 30px rgba(20, 70, 55, .04);
+        }
+
+        .summary-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #E8F5F2;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .summary-number {
+            font-size: 29px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .summary-label {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Main content */
+
+        .activities-section {
+            padding: 65px 0 90px;
+        }
+
+        .section-heading {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Activity cards */
+
+        .activity-card {
+            height: 100%;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            background: white;
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(20, 70, 55, .09);
+        }
+
+        .activity-image {
+            height: 190px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #D9F1E9, #EAF5F1);
+            overflow: hidden;
+        }
+
+        .activity-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .activity-placeholder {
+            font-size: 55px;
+        }
+
+        .category-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 7px 13px;
+            border-radius: 30px;
+            background: rgba(255,255,255,.95);
+            color: var(--primary-dark);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .activity-body {
+            padding: 22px;
+        }
+
+        .activity-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .activity-description {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            min-height: 44px;
+        }
+
+        .activity-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 16px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin: 15px 0;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 12px;
+            color: #68716E;
+        }
+
+        .meta-icon {
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        /* Buttons */
+
+        .btn-primary-custom {
+            background: var(--primary);
+            border: 1px solid var(--primary);
+            color: white;
+            padding: 11px 17px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+            color: white;
+        }
+
+        .btn-remove {
+            background: white;
+            color: #D9534F;
+            border: 1px solid #F0D8D7;
+            padding: 10px 13px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .2s ease;
+        }
+
+        .btn-remove:hover {
+            background: #FFF1F0;
+            border-color: #D9534F;
+        }
+
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Empty state */
+
+        .empty-state {
+            text-align: center;
+            padding: 75px 20px;
+            border: 1px dashed #C8DDD6;
+            border-radius: 18px;
+            background: #FAFCFB;
+        }
+
+        .empty-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #E8F5F2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            color: var(--primary);
+            margin: 0 auto 25px;
+        }
+
+        .empty-state h3 {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #F7FAF9;
+            border-top: 1px solid var(--border);
+            padding: 35px 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: var(--dark);
+        }
+
+        /* Responsive */
+
+        @media (max-width: 991px) {
+            .navbar-brand {
+                font-size: 25px;
+            }
+
+            .page-header {
+                padding: 55px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-header {
+                padding: 45px 0;
+            }
+
+            .activities-section {
+                padding: 45px 0 65px;
+            }
+
+            .summary-card {
+                margin-top: 25px;
+            }
+
+            .card-actions {
+                flex-wrap: wrap;
+            }
+
+            .btn-primary-custom,
+            .btn-remove {
+                flex: 1;
+                text-align: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand" href="../index.html">
+            ALCHE Connect
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="explore.html">Explore</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="details.html">Details</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="register.html">Register Interests</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="my-activities.html"
+                       aria-current="page">
+                        My Activities
+                        <span class="shortlist-nav-count" id="navCount">0</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-8">
+
+                <span class="eyebrow">Your campus journey</span>
+
+                <h1 class="page-title">
+                    My Activities
+                </h1>
+
+                <p class="page-description">
+                    Keep track of the activities that inspire you.
+                    Your personal shortlist brings your favourite
+                    campus opportunities together in one place.
+                </p>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="summary-card">
+
+                    <div class="summary-icon" aria-hidden="true">
+                        ♡
+                    </div>
+
+                    <div>
+                        <div class="summary-number" id="activityCount">
+                            0
+                        </div>
+
+                        <div class="summary-label">
+                            Shortlisted activities
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</header>
+
+
+<!-- ACTIVITIES SECTION -->
+<main>
+<section class="activities-section">
+
+    <div class="container">
+
+        <div class="d-flex flex-wrap justify-content-between
+                    align-items-center mb-4 gap-3">
+
+            <div>
+                <h2 class="section-heading mb-2">
+                    Your Shortlist
+                </h2>
+
+                <p class="section-subtitle mb-0">
+                    Activities you have saved for later.
+                </p>
+            </div>
+
+            <a href="explore.html" class="btn-primary-custom">
+                + Explore Activities
+            </a>
+
+        </div>
+
+
+        <!-- LIVE STATUS MESSAGE -->
+        <div id="statusMessage"
+             class="visually-hidden"
+             role="status"
+             aria-live="polite">
+        </div>
+
+
+        <!-- EMPTY STATE -->
+        <div id="emptyState" class="empty-state">
+
+            <div class="empty-icon" aria-hidden="true">
+                ♡
+            </div>
+
+            <h3>Your shortlist is waiting!</h3>
+
+            <p>
+                You haven't saved any activities yet.
+                Explore campus opportunities and add the ones
+                that interest you.
+            </p>
+
+            <a href="explore.html" class="btn-primary-custom">
+                Discover Activities
+            </a>
+
+        </div>
+
+
+        <!-- ACTIVITY CARDS -->
+        <div class="row g-4" id="activitiesContainer">
+            <!-- Cards generated dynamically using jQuery -->
+        </div>
+
+    </div>
+
+</section>
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-6 mb-2 mb-md-0">
+                <strong>ALCHE Connect</strong>
+                <span> — Connecting students to campus life.</span>
+            </div>
+
+            <div class="col-md-6 text-md-end">
+                &copy; 2026 ALCHEConnect. All rights reserved.
+            </div>
+
+        </div>
+
+    </div>
+</footer>
+
+
+<!-- Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js">
+</script>
+
+
+<script>
+$(document).ready(function () {
+
+    /*
+    |--------------------------------------------------------------------------
+    | CONFIGURATION
+    |--------------------------------------------------------------------------
+    */
+
+    const STORAGE_KEY = "alcheShortlist";
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | GET SHORTLIST
+    |--------------------------------------------------------------------------
+    */
+
+    function getShortlist() {
+
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            const activities = saved ? JSON.parse(saved) : [];
+
+            return Array.isArray(activities) ? activities : [];
+
+        } catch (error) {
+
+            console.error("Unable to read shortlist:", error);
+            return [];
+
+        }
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | SAVE SHORTLIST
+    |--------------------------------------------------------------------------
+    */
+
+    function saveShortlist(activities) {
+
+        try {
+
+            localStorage.setItem(
+                STORAGE_KEY,
+                JSON.stringify(activities)
+            );
+
+            return true;
+
+        } catch (error) {
+
+            console.error("Unable to save shortlist:", error);
+            announce("Your changes could not be saved.");
+
+            return false;
+
+        }
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | SAFE TEXT RENDERING
+    |--------------------------------------------------------------------------
+    */
+
+    function escapeHTML(value) {
+
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+
+        });
+
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | ACCESSIBLE FEEDBACK
+    |--------------------------------------------------------------------------
+    */
+
+    function announce(message) {
+
+        $("#statusMessage").text(message);
+
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | UPDATE COUNTS
+    |--------------------------------------------------------------------------
+    */
+
+    function updateCount(count) {
+
+        $("#activityCount").text(count);
+        $("#navCount").text(count);
+
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | RENDER ACTIVITY CARDS
+    |--------------------------------------------------------------------------
+    */
+
+    function renderActivities() {
+
+        const activities = getShortlist();
+
+        const container = $("#activitiesContainer");
+
+        container.empty();
+
+        updateCount(activities.length);
+
+
+        // Show empty state when there are no saved activities.
+
+        if (activities.length === 0) {
+
+            $("#emptyState").removeClass("d-none");
+
+            return;
+
+        }
+
+        $("#emptyState").addClass("d-none");
+
+
+        activities.forEach(function (activity) {
+
+            const id = escapeHTML(activity.id);
+            const title = escapeHTML(activity.title || activity.name);
+            const category = escapeHTML(activity.category || "Activity");
+
+            const description = escapeHTML(
+                activity.description || "Discover this campus opportunity."
+            );
+
+            const date = escapeHTML(activity.date || "Date to be announced");
+            const location = escapeHTML(activity.location || "Campus location");
+
+            const image = activity.image
+                ? `<img src="${escapeHTML(activity.image)}"
+                       alt="${title}"
+                       loading="lazy">`
+                : `<span class="activity-placeholder" aria-hidden="true">🎓</span>`;
+
+            const detailsUrl = "details.html?id=" + encodeURIComponent(activity.id);
+
+            const card = `
+                <div class="col-lg-4 col-md-6">
+
+                    <article class="activity-card">
+
+                        <div class="activity-image">
+
+                            ${image}
+
+                            <span class="category-badge">
+                                ${category}
+                            </span>
+
+                        </div>
+
+                        <div class="activity-body">
+
+                            <h3 class="activity-title">
+                                ${title}
+                            </h3>
+
+                            <p class="activity-description">
+                                ${description}
+                            </p>
+
+                            <div class="activity-meta">
+
+                                <div class="meta-item">
+                                    <span class="meta-icon" aria-hidden="true">◷</span>
+                                    <span>${date}</span>
+                                </div>
+
+                                <div class="meta-item">
+                                    <span class="meta-icon" aria-hidden="true">⌖</span>
+                                    <span>${location}</span>
+                                </div>
+
+                            </div>
+
+                            <div class="card-actions">
+
+                                <a href="${detailsUrl}"
+                                   class="btn-primary-custom">
+                                    View Details
+                                </a>
+
+                                <button type="button"
+                                        class="btn-remove remove-activity"
+                                        data-id="${id}"
+                                        aria-label="Remove ${title} from shortlist">
+                                    Remove ♡
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+            `;
+
+            container.append(card);
+
+        });
+
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | REMOVE ACTIVITY
+    |--------------------------------------------------------------------------
+    */
+
+    $(document).on("click", ".remove-activity", function () {
+
+        const id = String($(this).attr("data-id"));
+
+        const activities = getShortlist();
+
+        const updatedActivities = activities.filter(function (activity) {
+
+            return String(activity.id) !== id;
+
+        });
+
+        if (updatedActivities.length === activities.length) {
+            return;
+        }
+
+        if (saveShortlist(updatedActivities)) {
+
+            renderActivities();
+
+            announce("Activity removed from your shortlist.");
+
+        }
+
+    });
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | ADD ACTIVITY (AVAILABLE TO OTHER PAGES)
+    |--------------------------------------------------------------------------
+    */
+
+    window.addToShortlist = function (activity) {
+
+        if (!activity || activity.id === undefined || activity.id === null) {
+            return false;
+        }
+
+        const activities = getShortlist();
+
+        const alreadyExists = activities.some(function (item) {
+
+            return String(item.id) === String(activity.id);
+
+        });
+
+        if (alreadyExists) {
+
+            announce("This activity is already in your shortlist.");
+
+            return false;
+
+        }
+
+        activities.push(activity);
+
+        if (saveShortlist(activities)) {
+
+            renderActivities();
+
+            announce("Activity added to your shortlist.");
+
+            return true;
+
+        }
+
+        return false;
+
+    };
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | INITIALIZE PAGE
+    |--------------------------------------------------------------------------
+    */
+
+    renderActivities();
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | UPDATE WHEN STORAGE CHANGES IN ANOTHER TAB
+    |--------------------------------------------------------------------------
+    */
+
+    window.addEventListener("storage", function (event) {
+
+        if (event.key === STORAGE_KEY) {
+            renderActivities();
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>
