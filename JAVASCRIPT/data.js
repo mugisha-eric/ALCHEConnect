@@ -6,7 +6,8 @@ const data = [
 		paragraph: 'Join fellow students for a relaxed coding session over coffee.',
 		paragraph1: 'Mondays, 18:00',
 		paragraph2: 'Library',
-		category: 'Technology'
+		category: 'Technology',
+		id: 'firts-card'
   },
 	{
 		image: '/images/afro-beats.jpg',
@@ -15,7 +16,8 @@ const data = [
 		paragraph: 'Learn energetic dance moves and feel the rhythm of the campus life.',
 		paragraph1: 'Thursdays, 17:30',
 		paragraph2: 'Upper Cafeteria',
-		category: 'Arts'
+		category: 'Arts',
+		id: 'second-card'
   },
 	{
 		image: '/images/alche-football.jpg',
@@ -24,7 +26,8 @@ const data = [
 		paragraph: 'Inter-hall matches and friendly games for all football lovers',
 		paragraph1: 'Fridays, 16:30',
 		paragraph2: 'Campus Pitch',
-		category: 'Sports'
+		category: 'Sports',
+		id: 'third-card'
   },
 	{
 		image: '/images/build-a-bot.jpg',
@@ -33,7 +36,8 @@ const data = [
 		paragraph: 'Design and build a small robot from scratch.',
 		paragraph1: 'Wednesday, 15:00',
 		paragraph2: 'The Piazza',
-		category: 'Technology'
+		category: 'Technology',
+		id: 'fourth-card'
   },
 	{
 		image: '/images/wellness-exercise.jpg',
@@ -42,7 +46,8 @@ const data = [
 		paragraph: 'Relax and focus on your wellbeing.',
 		paragraph1: 'Tuesdays, 17:00',
 		paragraph2: 'Campus Gym',
-		category: 'Wellness'
+		category: 'Wellness',
+		id: 'fifth-card'
   },
 	{
 		image: '/images/venture-pitch.jpg',
@@ -51,6 +56,7 @@ const data = [
 		paragraph: 'See fresh ideas and support student entrepreneurship',
 		paragraph1: 'Wednesday, 18:00',
 		paragraph2: 'Campus Pitch',
-		category: 'Entrepreneurship'
+		category: 'Entrepreneurship',
+		id: 'sixth-card'
   }
 ];
