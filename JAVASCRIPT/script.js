@@ -36,7 +36,7 @@ function displayActivities(activities, searchTerm='') {
 				</div>
 				<div class="explore-save-activity">
 					<div class="arrow">
-						<a href="#">Explore activity</a>
+						<a href="activities.html">Explore activity</a>
 						<a style="text-decoration: none; margin-left: 5px;" href="#">&#10132;</a>
 					</div>
 					<div>
