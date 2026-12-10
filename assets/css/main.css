@@ -1,0 +1,560 @@
+/* ========================================
+   1. GLOBAL VARIABLES & BASE STYLES
+======================================== */
+
+:root {
+  --teal: #009B83;
+  --teal-dark: #007e6b;
+  --ink: #192925;
+  --muted: #687773;
+  --soft: #f4f9f7;
+  --line: #dce9e5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  color: var(--ink);
+  font-family: Inter, Arial, sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+
+/* ========================================
+   2. NAVIGATION
+======================================== */
+
+.navbar {
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, .96);
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-right: .45rem;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--teal);
+  font-size: 1rem;
+}
+
+.navbar-brand {
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -.045em;
+}
+
+.nav-link {
+  color: #44534f;
+  font-weight: 600;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--teal) !important;
+}
+
+.shortlist-link {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: .45rem .8rem !important;
+}
+
+.count-badge {
+  min-width: 1.35rem;
+  color: #fff;
+  background: var(--teal);
+  font-size: .72rem;
+}
+
+
+/* ========================================
+   3. SHARED HERO & SECTION STYLES
+======================================== */
+
+.hero,
+.contact-hero {
+  padding: 5.5rem 0 5rem;
+  background: linear-gradient(115deg, #effaf6 0%, #fff 61%, #e5f7f1 100%);
+}
+
+.hero {
+  overflow: hidden;
+}
+
+.eyebrow,
+.section-kicker {
+  color: var(--teal);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 650px;
+  font-size: clamp(2.65rem, 5.5vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -.07em;
+  line-height: 1.04;
+}
+
+.hero-copy {
+  max-width: 41rem;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+.section-pad {
+  padding: 5.5rem 0;
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  font-weight: 800;
+  letter-spacing: -.05em;
+}
+
+.section-copy {
+  color: var(--muted);
+}
+
+
+/* ========================================
+   4. SHARED BUTTONS
+======================================== */
+
+.btn-teal {
+  color: #fff;
+  background: var(--teal);
+  border-color: var(--teal);
+  font-weight: 700;
+}
+
+.btn-teal:hover,
+.btn-teal:focus {
+  color: #fff;
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
+}
+
+.btn-outline-teal {
+  color: var(--teal-dark);
+  border-color: #9bd6ca;
+  font-weight: 700;
+}
+
+.btn-outline-teal:hover,
+.btn-outline-teal:focus {
+  color: #fff;
+  background: var(--teal);
+  border-color: var(--teal);
+}
+
+
+/* ========================================
+   5. HOME PAGE
+======================================== */
+
+/* Hero image */
+
+.hero-image-wrap {
+  position: relative;
+}
+
+.hero-image {
+  width: 100%;
+  min-height: 410px;
+  border-radius: 1.3rem;
+  object-fit: cover;
+  box-shadow: 0 22px 45px rgba(14, 69, 56, .18);
+}
+
+.image-note {
+  position: absolute;
+  bottom: 1.3rem;
+  left: -1.2rem;
+  max-width: 220px;
+  padding: .9rem 1rem;
+  border: 1px solid rgba(255, 255, 255, .65);
+  border-radius: .8rem;
+  color: var(--ink);
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 8px 24px rgba(17, 63, 52, .14);
+  font-size: .84rem;
+  font-weight: 700;
+}
+
+/* Statistics */
+
+.stat {
+  border-left: 1px solid var(--line);
+  padding-left: 1.4rem;
+}
+
+.stat:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.stat strong {
+  display: block;
+  color: var(--teal);
+  font-size: 1.6rem;
+  letter-spacing: -.05em;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+/* Feature cards */
+
+.feature-card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(18, 50, 43, .055);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(18, 50, 43, .12);
+}
+
+.feature-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  background: #dbece7;
+}
+
+.category-pill {
+  display: inline-block;
+  padding: .28rem .6rem;
+  border-radius: 999px;
+  color: var(--teal-dark);
+  background: #e5f6f1;
+  font-size: .73rem;
+  font-weight: 800;
+}
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+
+.card-copy {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* Why section */
+
+.why-section {
+  background: var(--soft);
+}
+
+.reason-card {
+  height: 100%;
+  padding: 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.reason-icon {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  margin-bottom: .9rem;
+  border-radius: .7rem;
+  color: var(--teal);
+  background: #ddf4ed;
+  font-size: 1.2rem;
+}
+
+.reason-card h3 {
+  font-size: 1.04rem;
+  font-weight: 750;
+}
+
+.reason-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+/* Team panel */
+
+.team-panel {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--ink);
+}
+
+.team-panel img {
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  object-fit: cover;
+}
+
+.team-content {
+  padding: clamp(2rem, 5vw, 4rem);
+  color: #fff;
+}
+
+.team-content .section-copy {
+  color: #c8d8d3;
+}
+
+.text-link {
+  color: var(--teal);
+  font-weight: 750;
+}
+
+.text-link:hover {
+  color: var(--teal-dark);
+  text-decoration: underline;
+}
+
+.team-content .text-link {
+  color: #65dbc3;
+}
+
+
+/* ========================================
+   6. ABOUT PAGE
+======================================== */
+
+/* Hero image shape */
+
+.hero-shape {
+  position: relative;
+  width: min(100%, 400px);
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 49% 51% 42% 58% / 48% 41% 59% 52%;
+  background: #ccefe5;
+}
+
+.hero-shape img {
+  position: absolute;
+  inset: 1.2rem;
+  width: calc(100% - 2.4rem);
+  height: calc(100% - 2.4rem);
+  border-radius: 49% 51% 42% 58% / 48% 41% 59% 52%;
+  object-fit: cover;
+}
+
+.hero-label {
+  position: absolute;
+  right: -.5rem;
+  bottom: 1.5rem;
+  padding: .75rem 1rem;
+  border-radius: .75rem;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(17, 63, 52, .15);
+  font-size: .83rem;
+  font-weight: 750;
+}
+
+/* Team members */
+
+.team-card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(18, 50, 43, .055);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.team-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(18, 50, 43, .12);
+}
+
+.team-photo {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  background: #dbece7;
+}
+
+.role {
+  color: var(--teal);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.team-name {
+  font-size: 1.16rem;
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+
+.team-bio {
+  min-height: 3.5rem;
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.social-link {
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-right: .35rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  color: var(--ink);
+  transition: all .2s;
+}
+
+.social-link:hover,
+.social-link:focus {
+  color: #fff;
+  background: var(--teal);
+  border-color: var(--teal);
+}
+
+.social-link svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: currentColor;
+}
+
+.project-section {
+  background: var(--soft);
+}
+
+.project-card {
+  height: 100%;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.project-icon {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  margin-bottom: 1rem;
+  border-radius: .75rem;
+  color: var(--teal);
+  background: #ddf4ed;
+  font-size: 1.2rem;
+}
+
+.project-card h3 {
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+
+.project-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .89rem;
+}
+
+
+/* ========================================
+   7. SHARED CONTACT CALLOUT
+======================================== */
+
+.contact-card {
+  padding: clamp(1.8rem, 4vw, 3.3rem);
+  border: 1px solid #c9e9df;
+  border-radius: 1.2rem;
+  background: linear-gradient(110deg, #e6f8f1, #fafffd);
+}
+
+
+/* ========================================
+   8. FOOTER
+======================================== */
+
+footer {
+  color: #63726d;
+  background: var(--soft);
+}
+
+.footer-brand {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.footer-link {
+  color: #63726d;
+}
+
+.footer-link:hover {
+  color: var(--teal-dark);
+}
+
+
+/* ========================================
+   9. RESPONSIVE STYLES
+======================================== */
+
+@media (max-width: 991.98px) {
+  .navbar-nav {
+    padding: .6rem 0;
+  }
+
+  .shortlist-link {
+    display: inline-block;
+  }
+
+  .hero,
+  .contact-hero {
+    padding: 4rem 0;
+  }
+
+  .hero-shape {
+    margin-top: 1rem;
+    max-width: 340px;
+  }
+
+  .hero-image {
+    min-height: 310px;
+    margin-top: 1rem;
+  }
+
+  .image-note {
+    left: 1rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .section-pad {
+    padding: 3.7rem 0;
+  }
+
+  .stat {
+    border-left: 0;
+    padding-left: 0;
+    margin-bottom: 1rem;
+  }
+}

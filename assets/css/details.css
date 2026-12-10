@@ -1,0 +1,377 @@
+
+/* =========================================
+   ALCHEConnect - Activity Details Page
+   ========================================= */
+
+:root {
+    --detail-primary: #009B83;
+    --detail-primary-dark: #007e6b;
+    --detail-text: #202638;
+    --detail-muted: #687386;
+    --detail-background: #f5f7fb;
+    --detail-border: #e5e9f1;
+    --detail-white: #ffffff;
+    --detail-radius: 18px;
+}
+
+/* Page background */
+body {
+    background: var(--detail-background);
+    color: var(--detail-text);
+}
+
+/* Main content */
+.main {
+    min-height: 75vh;
+}
+
+.main .section {
+    padding: 65px 0 85px;
+}
+
+/* Details card */
+#activity-detail {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 32px;
+    background: var(--detail-white);
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius);
+    box-shadow: 0 12px 40px rgba(27, 39, 70, 0.06);
+    overflow: hidden;
+}
+
+/* Activity image */
+#activity-detail > img {
+    display: block;
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 14px;
+    margin-bottom: 30px;
+}
+
+/* Activity heading area */
+#activity-detail > header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+#activity-detail .service-icon {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf1ff;
+    color: var(--detail-primary);
+    border-radius: 15px;
+    font-size: 25px;
+}
+
+#activity-detail header h1 {
+    margin: 0 0 9px;
+    color: var(--detail-text);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 750;
+    line-height: 1.25;
+}
+
+/* Category badge */
+#activity-detail .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    background: #edf1ff;
+    color: var(--detail-primary);
+    border-radius: 30px;
+    font-size: 0.78rem;
+    font-weight: 650;
+}
+
+/* Activity information */
+#activity-detail .detail-facts {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 0;
+    margin: 30px 0;
+    padding: 8px 22px;
+    background: #f8f9fc;
+    border: 1px solid var(--detail-border);
+    border-radius: 14px;
+}
+
+#activity-detail .detail-facts dt,
+#activity-detail .detail-facts dd {
+    margin: 0;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--detail-border);
+}
+
+#activity-detail .detail-facts dt {
+    color: var(--detail-muted);
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+#activity-detail .detail-facts dd {
+    color: var(--detail-text);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Remove the bottom border from the final row */
+#activity-detail .detail-facts dt:last-of-type,
+#activity-detail .detail-facts dd:last-of-type {
+    border-bottom: none;
+}
+
+/* Description section */
+#activity-detail > section {
+    margin: 32px 0;
+}
+
+#activity-detail > section h2 {
+    margin-bottom: 14px;
+    color: var(--detail-text);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+#activity-detail > section p {
+    margin: 0;
+    color: var(--detail-muted);
+    font-size: 1rem;
+    line-height: 1.85;
+}
+
+/* Action buttons */
+#activity-detail .d-flex.flex-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+#activity-detail .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 11px 21px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+/* Primary button */
+#activity-detail .btn-primary {
+    background: var(--detail-primary);
+    color: white;
+    border: 1px solid var(--detail-primary);
+}
+
+#activity-detail .btn-primary:hover {
+    background: var(--detail-primary-dark);
+    border-color: var(--detail-primary-dark);
+    transform: translateY(-2px);
+}
+
+/* Register button */
+#activity-detail .btn-outline-primary {
+    background: white;
+    color: var(--detail-primary);
+    border: 1px solid var(--detail-primary);
+}
+
+#activity-detail .btn-outline-primary:hover {
+    background: #edf1ff;
+    transform: translateY(-2px);
+}
+
+/* Back link */
+#activity-detail .btn-link {
+    background: transparent;
+    color: var(--detail-muted);
+    border: 1px solid transparent;
+}
+
+#activity-detail .btn-link:hover {
+    color: var(--detail-primary);
+    background: #f2f4fa;
+}
+
+/* Keyboard accessibility */
+#activity-detail .btn:focus-visible,
+#detail-empty a:focus-visible {
+    outline: 3px solid rgba(49, 87, 213, 0.35);
+    outline-offset: 3px;
+}
+
+/* Empty state */
+#detail-empty {
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 55px 30px;
+    text-align: center;
+    background: var(--detail-white);
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius);
+    box-shadow: 0 12px 40px rgba(27, 39, 70, 0.05);
+}
+
+#detail-empty[hidden] {
+    display: none;
+}
+
+#detail-empty h1 {
+    margin-bottom: 12px;
+    color: var(--detail-text);
+    font-size: 1.8rem;
+    font-weight: 750;
+}
+
+#detail-empty p {
+    margin-bottom: 25px;
+    color: var(--detail-muted);
+    line-height: 1.7;
+}
+
+#detail-empty a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    background: var(--detail-primary);
+    color: white;
+    border-radius: 9px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+#detail-empty a:hover {
+    background: var(--detail-primary-dark);
+}
+
+/* Accessibility: hidden status message */
+#activity-detail .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* =========================================
+   Responsive design
+   ========================================= */
+
+@media (max-width: 768px) {
+    .main .section {
+        padding: 35px 0 55px;
+    }
+
+    #activity-detail {
+        padding: 22px;
+        border-radius: 14px;
+    }
+
+    #activity-detail > img {
+        height: 260px;
+        margin-bottom: 24px;
+    }
+
+    #activity-detail > header {
+        gap: 13px;
+    }
+
+    #activity-detail .service-icon {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        font-size: 21px;
+    }
+
+    #activity-detail .detail-facts {
+        grid-template-columns: 95px 1fr;
+        padding: 5px 15px;
+    }
+
+    #activity-detail .detail-facts dt,
+    #activity-detail .detail-facts dd {
+        font-size: 0.88rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main .section {
+        padding: 25px 0 40px;
+    }
+
+    #activity-detail {
+        padding: 16px;
+    }
+
+    #activity-detail > img {
+        height: 210px;
+        border-radius: 10px;
+    }
+
+    #activity-detail > header {
+        align-items: flex-start;
+    }
+
+    #activity-detail header h1 {
+        font-size: 1.45rem;
+    }
+
+    #activity-detail .detail-facts {
+        grid-template-columns: 1fr;
+        padding: 12px 16px;
+    }
+
+    #activity-detail .detail-facts dt {
+        padding: 12px 0 3px;
+        border-bottom: none;
+    }
+
+    #activity-detail .detail-facts dd {
+        padding: 3px 0 12px;
+    }
+
+    #activity-detail .detail-facts dt:last-of-type,
+    #activity-detail .detail-facts dd:last-of-type {
+        border-bottom: none;
+    }
+
+    #activity-detail .d-flex.flex-wrap {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #activity-detail .btn {
+        width: 100%;
+    }
+
+    #detail-empty {
+        margin: 25px 10px;
+        padding: 35px 20px;
+    }
+}
