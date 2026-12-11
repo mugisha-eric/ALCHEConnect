@@ -1,11 +1,285 @@
 /* Register Interest page styles. Colours fall back to the team palette
    until shared variables are added to base.css. */
 
-body {
+:root {
+    --detail-primary: #009B83;
+    --detail-primary-dark: #007e6b;
+    --detail-text: #202638;
+    --detail-muted: #687386;
+    --detail-background: #f5f7fb;
+    --detail-border: #e5e9f1;
+    --detail-white: #ffffff;
+    --detail-radius: 18px;
+}
+
+*{
+
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
   font-family: Inter, Arial, sans-serif;
   color: var(--ink, #192925);
+  overflow-x: hidden;
 }
+
+.contain{
+  display: flex;
+  width: 100%;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Details card */
+#activity-detail {
+    width: 100%;
+    padding: 32px;
+    background: var(--detail-white);
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius);
+    box-shadow: 0 12px 40px rgba(27, 39, 70, 0.06);
+    overflow: hidden;
+}
+
+/* Activity image */
+#activity-detail > img {
+    display: block;
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 14px;
+    margin-bottom: 30px;
+}
+
+/* Activity heading area */
+#activity-detail > header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+#activity-detail .service-icon {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf1ff;
+    color: var(--detail-primary);
+    border-radius: 15px;
+    font-size: 25px;
+}
+
+#activity-detail header h1 {
+    margin: 0 0 9px;
+    color: var(--detail-text);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 750;
+    line-height: 1.25;
+}
+
+/* Category badge */
+#activity-detail .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    background: #edf1ff;
+    color: var(--detail-primary);
+    border-radius: 30px;
+    font-size: 0.78rem;
+    font-weight: 650;
+}
+
+/* Activity information */
+#activity-detail .detail-facts {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 0;
+    margin: 30px 0;
+    padding: 8px 22px;
+    background: #f8f9fc;
+    border: 1px solid var(--detail-border);
+    border-radius: 14px;
+}
+
+#activity-detail .detail-facts dt,
+#activity-detail .detail-facts dd {
+    margin: 0;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--detail-border);
+}
+
+#activity-detail .detail-facts dt {
+    color: var(--detail-muted);
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+#activity-detail .detail-facts dd {
+    color: var(--detail-text);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Remove the bottom border from the final row */
+#activity-detail .detail-facts dt:last-of-type,
+#activity-detail .detail-facts dd:last-of-type {
+    border-bottom: none;
+}
+
+/* Description section */
+#activity-detail > section {
+    margin: 32px 0;
+}
+
+#activity-detail > section h2 {
+    margin-bottom: 14px;
+    color: var(--detail-text);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+#activity-detail > section p {
+    margin: 0;
+    color: var(--detail-muted);
+    font-size: 1rem;
+    line-height: 1.85;
+}
+
+/* Action buttons */
+#activity-detail .d-flex.flex-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+#activity-detail .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 11px 21px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+/* Primary button */
+#activity-detail .btn-primary {
+    background: var(--detail-primary);
+    color: white;
+    border: 1px solid var(--detail-primary);
+}
+
+#activity-detail .btn-primary:hover {
+    background: var(--detail-primary-dark);
+    border-color: var(--detail-primary-dark);
+    transform: translateY(-2px);
+}
+
+/* Register button */
+#activity-detail .btn-outline-primary {
+    background: white;
+    color: var(--detail-primary);
+    border: 1px solid var(--detail-primary);
+}
+
+#activity-detail .btn-outline-primary:hover {
+    background: #edf1ff;
+    transform: translateY(-2px);
+}
+
+/* Back link */
+#activity-detail .btn-link {
+    background: transparent;
+    color: var(--detail-muted);
+    border: 1px solid transparent;
+}
+
+#activity-detail .btn-link:hover {
+    color: var(--detail-primary);
+    background: #f2f4fa;
+}
+
+/* Keyboard accessibility */
+#activity-detail .btn:focus-visible,
+#detail-empty a:focus-visible {
+    outline: 3px solid rgba(49, 87, 213, 0.35);
+    outline-offset: 3px;
+}
+
+/* Empty state */
+#detail-empty {
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 55px 30px;
+    text-align: center;
+    background: var(--detail-white);
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius);
+    box-shadow: 0 12px 40px rgba(27, 39, 70, 0.05);
+}
+
+#detail-empty[hidden] {
+    display: none;
+}
+
+#detail-empty h1 {
+    margin-bottom: 12px;
+    color: var(--detail-text);
+    font-size: 1.8rem;
+    font-weight: 750;
+}
+
+#detail-empty p {
+    margin-bottom: 25px;
+    color: var(--detail-muted);
+    line-height: 1.7;
+}
+
+#detail-empty a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    background: var(--detail-primary);
+    color: white;
+    border-radius: 9px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+#detail-empty a:hover {
+    background: var(--detail-primary-dark);
+}
+
+/* Accessibility: hidden status message */
+#activity-detail .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 
 /* Skip link: hidden off-screen until a keyboard user tabs to it */
 .skip-link {
@@ -19,9 +293,14 @@ body {
 .skip-link:focus { left: 1rem; }
 
 main {
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: 1.5rem 1rem 3rem;
+  /* max-width: 40rem; */
+  /* margin: 0 auto; */
+  /* padding: 1.5rem 1rem 3rem; */
+  width: 100vw;
+}
+
+.form-contain{
+  padding: 0 1rem;
 }
 
 fieldset {
@@ -87,10 +366,30 @@ button[type="submit"]:hover { background: var(--ink, #192925); transform: transl
 
 #confirmation {
   background: var(--soft, #f4f9f7);
-  border-left: 6px solid var(--teal-dark, #007e6b);
+  /* border-left: 6px solid var(--teal-dark, #007e6b); */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100%;
   border-radius: 12px;
   padding: 1.5rem;
   animation: pop-in 0.4s ease;
+}
+
+.check-icon{
+  border: var(--teal-dark, #007e6b) solid 2px;
+  width: 3.5rem;
+  height: 3.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+}
+
+.check-icon i{
+  font-size: 2rem;
+  color: var(--teal-dark, #007e6b);
 }
 @keyframes pop-in {
   from { opacity: 0; transform: scale(0.96); }
@@ -105,13 +404,74 @@ button[type="submit"]:hover { background: var(--ink, #192925); transform: transl
   button[type="submit"] { width: auto; }
 }
 
+@media (max-width: 768px) {
+  .contain{
+    flex-direction: column!important;
+  }
+}
+
 /* Breakpoint 2: desktops */
 @media (min-width: 1024px) {
-  main { max-width: 46rem; }
+  /* main { max-width: 46rem; } */
   h1 { font-size: 2.5rem; }
 }
 
 /* Respect users who turn off animations in their device settings */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+
+.back-link { margin-bottom: 1rem; }
+.back-link a {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line, #dce9e5);
+  border-radius: 999px;
+  color: var(--teal-dark, #007e6b);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.back-link a:hover { background: var(--soft, #f4f9f7); }
+
+main {
+  background: linear-gradient(180deg, #eef9f5 0, #ffffff 360px);
+}
+
+.badge.text-bg-secondary {
+  background-color: #dff3ee !important;
+  color: #007e6b !important;
+}
+
+#registerForm {
+  background: #fff;
+  border-top: 6px solid var(--teal-dark, #007e6b);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 12px 32px rgba(0, 126, 107, 0.1);
+}
+
+/* Confetti burst inside the confirmation card */
+#confirmation { position: relative; overflow: hidden; }
+
+.confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+.confetti-piece {
+  position: absolute;
+  top: -14px;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti-fall var(--dur) ease-out var(--delay) forwards;
+}
+
+@keyframes confetti-fall {
+  0%   { opacity: 1; transform: translate3d(0, 0, 0) rotate(0); }
+  100% { opacity: 0; transform: translate3d(var(--drift), 340px, 0) rotate(var(--spin)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; }
 }
