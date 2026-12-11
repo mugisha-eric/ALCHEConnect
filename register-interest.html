@@ -24,8 +24,7 @@
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
                     <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="explore.html">Explore</a></li>
-
+                    <li class="nav-item"><a class="nav-link active" href="explore.html">Explore</a></li>
                     <li class="nav-item"><a class="nav-link shortlist-link" href="my-activities.html">My Activities
                             <span id="shortlistCount" class="badge rounded-pill count-badge"
                                 aria-label="0 shortlisted activities">0</span></a></li>
@@ -40,86 +39,86 @@
             <a href="explore.html"><span aria-hidden="true">←</span> Back to Explore</a>
         </div>
         <div class="contain">
-                    <div class="content">
+            <div class="content">
 
-                        <!-- details.js fills this in when ?id= is valid -->
-                        <article id="activity-detail"></article>
+                <!-- details.js fills this in when ?id= is valid -->
+                <article id="activity-detail"></article>
 
-                        <!-- shown when ?id= is missing or unknown -->
-                        <div id="detail-empty" hidden>
-                        <h1 class="h3">Choose an activity</h1>
-                        <p>We couldn't find that activity. Browse the list and pick one.</p>
-                        <a class="btn btn-primary" href="explore.html">Go to Explore</a>
-                        </div>
+                <!-- shown when ?id= is missing or unknown -->
+                <div id="detail-empty" hidden>
+                    <h1 class="h3">Choose an activity</h1>
+                    <p>We couldn't find that activity. Browse the list and pick one.</p>
+                    <a class="btn btn-primary" href="explore.html">Go to Explore</a>
+                </div>
 
-                        <noscript>
-                        <p>This page needs JavaScript to show activity details.</p>
-                        </noscript>
+                <noscript>
+                    <p>This page needs JavaScript to show activity details.</p>
+                </noscript>
 
-                    </div>
+            </div>
 
-                    <div class="form-contain">
-                        <div class="form-container" >
-                            <h1>Register your interest</h1>
-                            <p>You're one step away from joining this activity. Add your details!! </p>
-                            <form id="registerForm" novalidate>
-                                <fieldset>
-                                    <legend>Your details</legend>
-                                    <div class="form-field">
-                                        <label for="fullName">Full name</label>
-                                        <input type="text" id="fullName" name="fullName" autocomplete="name"
-                                            aria-describedby="fullNameError" required>
-                                        <p class="error-message" id="fullNameError"></p>
-                                    </div>
-                                    <div class="form-field">
-                                        <label for="email">Student email</label>
-                                        <p class="hint" id="emailHint">Example: firstname.lastname@alustudent.com</p>
-                                        <input type="email" id="email" name="email" autocomplete="email"
-                                            aria-describedby="emailHint emailError" required>
-                                        <p class="error-message" id="emailError"></p>
-                                    </div>
-                                    <div class="form-field">
-                                        <label for="studentId">Student ID</label>
-                                        <p class="hint" id="studentIdHint">Your 10-digit student number</p>
-                                        <input type="text" id="studentId" name="studentId" inputmode="numeric"
-                                            aria-describedby="studentIdHint studentIdError" required>
-                                        <p class="error-message" id="studentIdError"></p>
-                                    </div>
-                                    <div class="form-field">
-                                        <label for="programme">Programme</label>
-                                        <select id="programme" name="programme" aria-describedby="programmeError" required>
-                                            <option value="">Choose your programme</option>
-                                        </select>
-                                        <p class="error-message" id="programmeError"></p>
-                                    </div>
-                                    <div class="form-field">
-                                        <label for="year">Year of study</label>
-                                        <select id="year" name="year" aria-describedby="yearError" required disabled>
-                                            <option value="">Choose your programme first</option>
-                                        </select>
-                                        <p class="error-message" id="yearError"></p>
-                                    </div>
-                                </fieldset>
-                                
-                                <button type="submit" id="submit-btn">Register my interest</button>
-                                <p class="form-note mt-3 mb-0">
-                                <span aria-hidden="true">ⓘ</span>
-                                This is a demonstration form. Messages are not sent or stored.
-                            </p>
-                            </form>
-                        </div>
-                        <section id="confirmation" hidden tabindex="-1" aria-labelledby="confirmationTitle">
-                            <div class="check-icon">
-                                <i class="bi bi-check"></i>
+            <div class="form-contain">
+                <div class="form-container">
+                    <h1>Register your interest</h1>
+                    <p>You're one step away from joining this activity. Add your details!! </p>
+                    <form id="registerForm" novalidate>
+                        <fieldset>
+                            <legend>Your details</legend>
+                            <div class="form-field">
+                                <label for="fullName">Full name</label>
+                                <input type="text" id="fullName" name="fullName" autocomplete="name"
+                                    aria-describedby="fullNameError" required>
+                                <p class="error-message" id="fullNameError"></p>
                             </div>
-                            <h2 id="confirmationTitle">You're registered!</h2>
-                            <p id="confirmationText"></p>
-                            <p class="form-note mt-3 mb-0">
-                                <span aria-hidden="true">ⓘ</span>
-                                <small> This is a demo. Information is not stored anywhere.</small> 
-                            </p>
-                        </section>
+                            <div class="form-field">
+                                <label for="email">Student email</label>
+                                <p class="hint" id="emailHint">Example: firstname.lastname@alustudent.com</p>
+                                <input type="email" id="email" name="email" autocomplete="email"
+                                    aria-describedby="emailHint emailError" required>
+                                <p class="error-message" id="emailError"></p>
+                            </div>
+                            <div class="form-field">
+                                <label for="studentId">Student ID</label>
+                                <p class="hint" id="studentIdHint">Your 10-digit student number</p>
+                                <input type="text" id="studentId" name="studentId" inputmode="numeric"
+                                    aria-describedby="studentIdHint studentIdError" required>
+                                <p class="error-message" id="studentIdError"></p>
+                            </div>
+                            <div class="form-field">
+                                <label for="programme">Programme</label>
+                                <select id="programme" name="programme" aria-describedby="programmeError" required>
+                                    <option value="">Choose your programme</option>
+                                </select>
+                                <p class="error-message" id="programmeError"></p>
+                            </div>
+                            <div class="form-field">
+                                <label for="year">Year of study</label>
+                                <select id="year" name="year" aria-describedby="yearError" required disabled>
+                                    <option value="">Choose your programme first</option>
+                                </select>
+                                <p class="error-message" id="yearError"></p>
+                            </div>
+                        </fieldset>
+
+                        <button type="submit" id="submit-btn">Register my interest</button>
+                        <p class="form-note mt-3 mb-0">
+                            <span aria-hidden="true">ⓘ</span>
+                            This is a demonstration form. Messages are not sent or stored.
+                        </p>
+                    </form>
+                </div>
+                <section id="confirmation" hidden tabindex="-1" aria-labelledby="confirmationTitle">
+                    <div class="check-icon">
+                        <i class="bi bi-check"></i>
                     </div>
+                    <h2 id="confirmationTitle">You're registered!</h2>
+                    <p id="confirmationText"></p>
+                    <p class="form-note mt-3 mb-0">
+                        <span aria-hidden="true">ⓘ</span>
+                        <small> This is a demo. Information is not stored anywhere.</small>
+                    </p>
+                </section>
+            </div>
         </div>
     </main>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
