@@ -1,5 +1,5 @@
 # ALCHEConnect
-Our website is responsive when tested on different devices, the screen remained nice and well readble under different device formats.
+Our website is responsive when tested on different devices, the screen remained nice and well readable under different device formats.
 We distributed our works into features and each member worked on assigned features, this method ease the work and prevented conflicts on functionality of different keys of our website.
 
 
@@ -19,12 +19,11 @@ explore.html-  Browse every activity with search, category filter and sorting
 details.html- Everything about one activity, with shortlist and register actions
 register-interests.html-Validated interest form with a confirmation message
 my-activities.html- The student's shortlist, with remove buttons and a count
-about.html-Team, purpose of the project, and credited sources
+about.html-Team and purpose of the project
 contact.html- Validated contact form and contact information
 
 # Project structure
 ALCHEConnect
-│
 ├── index.html              
 ├── about.html               
 ├── contact.html               
