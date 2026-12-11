@@ -351,6 +351,31 @@ $(function () {
         }
     });
 
+    // One short confetti burst. Skipped for people who ask their device to reduce motion.
+    function launchConfetti($container) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const colours = ["#009b83", "#007e6b", "#7fd6c4", "#f4b942", "#ff7a59"];
+    const layer = document.createElement("div");
+    layer.className = "confetti";
+    layer.setAttribute("aria-hidden", "true");   // decoration only, hidden from screen readers
+
+    for (let i = 0; i < 36; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti-piece";
+    piece.style.left = Math.random() * 100 + "%";
+    piece.style.background = colours[i % colours.length];
+    piece.style.setProperty("--delay", Math.random() * 0.5 + "s");
+    piece.style.setProperty("--dur", 1.6 + Math.random() * 1.2 + "s");
+    piece.style.setProperty("--drift", Math.random() * 160 - 80 + "px");
+    piece.style.setProperty("--spin", Math.random() * 720 - 360 + "deg");
+    layer.appendChild(piece);
+    }
+
+    $container.append(layer);
+    setTimeout(function () { layer.remove(); }, 3500);   // clean up when finished
+    }
+
     // Form submission.
     $form.on("submit", function (event) {
         event.preventDefault();
@@ -425,6 +450,7 @@ $(function () {
         // Hide the form and display confirmation.
         $formContainer.prop("hidden", true);
         $confirmation.prop("hidden", false);
+        launchConfetti($confirmation);
 
         // Move keyboard focus to the confirmation.
         $confirmation.trigger("focus");

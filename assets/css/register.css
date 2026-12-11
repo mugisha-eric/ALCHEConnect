@@ -451,3 +451,27 @@ main {
   padding: 1.5rem;
   box-shadow: 0 12px 32px rgba(0, 126, 107, 0.1);
 }
+
+/* Confetti burst inside the confirmation card */
+#confirmation { position: relative; overflow: hidden; }
+
+.confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+.confetti-piece {
+  position: absolute;
+  top: -14px;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti-fall var(--dur) ease-out var(--delay) forwards;
+}
+
+@keyframes confetti-fall {
+  0%   { opacity: 1; transform: translate3d(0, 0, 0) rotate(0); }
+  100% { opacity: 0; transform: translate3d(var(--drift), 340px, 0) rotate(var(--spin)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; }
+}
