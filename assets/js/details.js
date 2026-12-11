@@ -128,7 +128,7 @@
     );
 
     register.href =
-        `register-interests.html?activity=${encodeURIComponent(activity.id)}`;
+        `register-interest.html?activity=${encodeURIComponent(activity.id)}`;
 
     // Back to Explore link.
     const back = el(
