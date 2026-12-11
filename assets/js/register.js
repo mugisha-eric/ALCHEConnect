@@ -443,8 +443,7 @@ $(function () {
 
         // Build the local confirmation.
         $("#confirmationText").text(
-            `Thanks, ${firstName}! Registered successfully 🥳.` +
-            "This is a demo, so nothing was sent anywhere."
+            `Thanks, ${firstName}! Registered successfully 🥳.`
         );
 
         // Hide the form and display confirmation.
