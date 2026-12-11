@@ -420,3 +420,34 @@ button[type="submit"]:hover { background: var(--ink, #192925); transform: transl
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+
+.back-link { margin-bottom: 1rem; }
+.back-link a {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line, #dce9e5);
+  border-radius: 999px;
+  color: var(--teal-dark, #007e6b);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.back-link a:hover { background: var(--soft, #f4f9f7); }
+
+main {
+  background: linear-gradient(180deg, #eef9f5 0, #ffffff 360px);
+}
+
+.badge.text-bg-secondary {
+  background-color: #dff3ee !important;
+  color: #007e6b !important;
+}
+
+#registerForm {
+  background: #fff;
+  border-top: 6px solid var(--teal-dark, #007e6b);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 12px 32px rgba(0, 126, 107, 0.1);
+}
