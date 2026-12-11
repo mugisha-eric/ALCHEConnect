@@ -24,6 +24,7 @@ contact.html- Validated contact form and contact information
 
 # Project structure
 ALCHEConnect
+
 ├── index.html              
 ├── about.html               
 ├── contact.html               
@@ -31,6 +32,8 @@ ALCHEConnect
 ├── details.html              
 ├── activities.html            
 │
+
+
 └── assets/
     │
     ├── css/
