@@ -42,7 +42,7 @@ body {
     overflow: hidden;
 }
 
-/* Activity image */
+/* Activity image */ 
 #activity-detail > img {
     display: block;
     width: 100%;

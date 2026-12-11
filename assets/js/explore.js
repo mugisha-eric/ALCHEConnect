@@ -119,7 +119,7 @@
                 <article class="activity-card" id="${id}">
                     <div>
                         <img
-                            class="coding-session-image"
+                            class="coding-session-image" 
                             src="${image}"
                             alt="${alt}"
                             loading="lazy"
