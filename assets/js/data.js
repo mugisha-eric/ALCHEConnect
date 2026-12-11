@@ -1,6 +1,6 @@
 const data = [
   {
-		image: '/assets/img/activities/coding-session.jpg',
+		image: 'assets/img/activities/coding-session.jpg',
 		alt: 'Students learning coding',
 		heading: 'Code & Coffee',
 		paragraph: 'Join fellow students for a relaxed coding session over coffee.',
@@ -10,7 +10,7 @@ const data = [
 		id: 'firts-card'
   },
 	{
-		image: '/assets/img/activities/afro-beats.jpg',
+		image: 'assets/img/activities/afro-beats.jpg',
 		alt: 'Students dancing',
 		heading: 'Afrobeats Dance Lab',
 		paragraph: 'Learn energetic dance moves and feel the rhythm of the campus life.',
@@ -20,7 +20,7 @@ const data = [
 		id: 'second-card'
   },
 	{
-		image: '/assets/img/activities/alche-football.jpg',
+		image: 'assets/img/activities/alche-football.jpg',
 		alt: 'Students playing a football.',
 		heading: 'ALCHE Football League',
 		paragraph: 'Inter-hall matches and friendly games for all football lovers',
@@ -30,7 +30,7 @@ const data = [
 		id: 'third-card'
   },
 	{
-		image: '/assets/img/activities/build-a-bot.jpg',
+		image: 'assets/img/activities/build-a-bot.jpg',
 		alt: 'Students building a robot from scratch.',
 		heading: 'Build-a-Bot Night',
 		paragraph: 'Design and build a small robot from scratch.',
@@ -40,7 +40,7 @@ const data = [
 		id: 'fourth-card'
   },
 	{
-		image: '/assets/img/activities/wellness-exercise.jpg',
+		image: 'assets/img/activities/wellness-exercise.jpg',
 		alt: 'Students doing exerciese in a gym.',
 		heading: 'Wellness and Mindful Moments',
 		paragraph: 'Relax and focus on your wellbeing.',
@@ -50,7 +50,7 @@ const data = [
 		id: 'fifth-card'
   },
 	{
-		image: '/assets/img/activities/venture-pitch.jpg',
+		image: 'assets/img/activities/venture-pitch.jpg',
 		alt: 'A student explaining concepts to a team of judges.',
 		heading: 'Student Venture Pitch Night',
 		paragraph: 'See fresh ideas and support student entrepreneurship',
