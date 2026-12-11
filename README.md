@@ -1,18 +1,64 @@
 # ALCHEConnect
-## Individual Contribution Statement - Explore Page
+Our website is responsive when tested on different devices, the screen remained nice and well readble under different device formats.
+We distributed our works into features and each member worked on assigned features, this method ease the work and prevented conflicts on functionality of different keys of our website.
 
-I was responsible for developing the Explore page (explore.html) for ALCHEConnect website. My contribution was focused on creating an interactive user friendly platform that allows students to discover and explore different campus actvities. 
 
-I implemented the page structure and styling using HTML and CSS. I then used JavaScript to create a dataset containing some fictional campus activities across multiple categories and also implementated dynamic rendering to display activity cards.
+#Key features
+1. Activity cards from data: every activity is stored once in data.js and rendered as a card by JavaScript, so Home, Explore and My Activities always show consistent information.
+2. Smart regex search with live results: results update as the student types. It matches the start of words, accepts words in any order, supports "quoted phrases", searches several fields, and highlights the matches.
+3. Category filtering and sorting: narrow the list by category and sort it, working together with the search.
+Details page: one reusable page shows the description, schedule, location and useful information for any activity, chosen by the ?id= in the address.
+4. Register Interest form: validated name, institutional-style email and student ID, with accessible error messages and a local confirmation (no data leaves the browser).
+5. My Activities shortlist: add and remove activities, see a live count in the navigation, and keep the shortlist after a page refresh using localStorage.
+6. About and Contact: team information, credited sources, and a validated contact form.
+7. Responsive and accessible: works on phones, tablets and desktops, and can be used with a keyboard and screen reader.
 
-I also developed the page's interactive functionalities, including case insensitive reggular expression serach, safe keyword highlighting, category filtering, and sorting controls. Additionally I implimented regular expression escaping to handle special characters in users searches, whitespace normalization, live search result, and appropriate empty state when no matching activities are found. Activities are also linked to their respective details (in data.js).
+#Pages and user flow
+index.html- Explains the purpose of the site, shows featured activities, and points to Explore
+explore.html-  Browse every activity with search, category filter and sorting
+details.html- Everything about one activity, with shortlist and register actions
+register-interests.html-Validated interest form with a confirmation message
+my-activities.html- The student's shortlist, with remove buttons and a count
+about.html-Team, purpose of the project, and credited sources
+contact.html- Validated contact form and contact information
 
-Through this contributiion, I applied my knowledge of HTML, CSS, JavaScript, DOM manipulation and regular expressionsto develop the functional component of the group project. 
+#Project structure
+ALCHEConnect
+│
+├── index.html              
+├── about.html               
+├── contact.html               
+├── explore.html              
+├── details.html              
+├── activities.html            
+│
+└── assets/
+    │
+    ├── css/
+    │   ├── main.css
+    │   ├── layout.css
+    │   ├── component.css
+    │   ├── contact.css
+    │   ├── detail.css
+    │   ├── explore.css
+    │   ├── my-activities.css
+    │   └── register.css
+    │
+    ├── js/
+    │   ├── script.js
+    │   ├── data.js
+    │   ├── search.js
+    │   ├── featured.js
+    │   ├── explore.js
+    │   ├── details.js
+    │   ├── contact.js
+    │   ├── my-activities.js
+    │   ├── register.js
+    │   └── shortlist.js
+    │
+    └── img
+Live site: https://mugisha-eric.github.io/ALCHEConnect/
+Repository: https://github.com/mugisha-eric/ALCHEConnect
 
-I will also like to acknowledge the use of Artifitia Intelligence (AI) for learning purpose, and also YouTube pages like SuperSimpleDev where I learned much about HTML, CSS, and JavaScript. 
-
-## Representative GitHub contributions:
-- Pull Request: 
-- Rpresentative commit:
-
-Author: Ngum Diom Meg
+# Video explaining our website
+Watch here: https://youtu.be/3sXNrVc4XCQ
