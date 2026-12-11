@@ -43,6 +43,8 @@ ALCHEConnect
     │   ├── my-activities.css
     │   └── register.css
     │
+
+    
     ├── js/
     │   ├── script.js
     │   ├── data.js
